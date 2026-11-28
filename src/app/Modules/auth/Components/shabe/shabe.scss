@@ -252,3 +252,10 @@ $accent2: #ec4899;
   5%, 22%   { opacity: 1; transform: none; filter: none; }
   27%, 100% { opacity: 0; transform: translateY(-24px); filter: blur(6px); }
 }
+
+
+
+@media (max-width: 900px) {
+  .visual { display: none; }
+  .box { padding: 28px 20px; }
+}
