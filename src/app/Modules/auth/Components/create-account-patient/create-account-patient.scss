@@ -7,7 +7,6 @@ $border: #dfe5f3;
 .shell {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
-  min-height: 90vh;
 }
 
 
@@ -39,6 +38,7 @@ $border: #dfe5f3;
 .Group {
   margin: 10px auto;
 
+  width: 100%;
   label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color:$accent }
   small { display: block; margin-top: 6px; color: #ef4444; font-size: 12.5px; }
 
@@ -119,8 +119,22 @@ a { color: $accent; font-weight: 600; text-decoration: none; &:hover { text-deco
 
 
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .shell { grid-template-columns: 1fr; }
+  .flex_group{
+    flex-wrap:wrap;
+  }
+
+  .box{
+    width:90%;
+  }
+}
+
+
+@media(min-width:767px) and (max-width:1400px){
+  .box{
+    width:90%;
+  }
 }
 
 
