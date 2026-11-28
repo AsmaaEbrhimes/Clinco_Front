@@ -163,21 +163,38 @@ header {
   align-items: center;
   gap: 14px;
 }
-
 .cta {
   min-width: 280px;
   padding: 16px 36px;
-  border: 0;
+  border: 2px solid transparent; // مهم جداً عشان المقاس يفضل متطابق مع الزرار التاني
   border-radius: 16px;
   cursor: pointer;
   font: 700 17px 'Cairo', sans-serif;
   color: #fff;
   background: linear-gradient(135deg, var(--accent), var(--accent2));
   box-shadow: 0 12px 36px color-mix(in srgb, var(--accent) 40%, transparent);
-  transition: transform 0.2s, opacity 0.3s;
+  transition: transform 0.2s, opacity 0.3s, background 0.3s, color 0.3s;
 
   &:hover:not(:disabled) { transform: translateY(-3px); }
   &:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+  // الزرار اللي واخد Gradient Border
+  &.outline {
+    color: var(--accent); // لون النص ياخد نفس لون الدور المختار
+    background:
+      linear-gradient(#ffffff, #ffffff) padding-box, // خلفية الزرار من جوه
+      linear-gradient(135deg, var(--accent), var(--accent2)) border-box; // لون الـ Border المتدرج
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 15%, transparent);
+
+    // تأثير لطيف لما تقفي بالماوس عليه يتحول لـ Filled
+    &:hover:not(:disabled) {
+      color: #fff;
+      background:
+        linear-gradient(135deg, var(--accent), var(--accent2)) padding-box,
+        linear-gradient(135deg, var(--accent), var(--accent2)) border-box;
+      box-shadow: 0 12px 36px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+  }
 }
 
 .hint { font-size: 13px; color: var(--muted); }
