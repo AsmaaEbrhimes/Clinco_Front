@@ -1,139 +1,76 @@
-:host {
-  --brand: #6d3fd9;
-  --brand-light: #b79cff;
-  --brand-soft: #e4dafb;
-  --ink: #2a1b54;
-  --muted: #7b6da8;
-  display: block;
-  position: relative;
-  min-height: 460px;
-  font-family: 'Plus Jakarta Sans', system-ui, 'Segoe UI', Tahoma, sans-serif;
+:host{display:block}
+
+*{box-sizing:border-box}
+
+.page{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  background:#ece9fb;
+  font-family:Inter,system-ui,sans-serif;
 }
 
-/* overlay mode: يغطي الـ container كله */
-:host(.overlay) {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-  z-index: 10;
+.card{
+  --accent:#a855f7;
+  --accent2:#ec4899;
+  --ink:#0f172a;
+  --muted:#64748b;
+
+  width:min(92vw,520px);
+  padding:48px 24px;
+  background:#fff;
+  border-radius:36px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(168,85,247,.18);
 }
 
-/* ---------- الخلفية المتغبشة ---------- */
-.empty {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  padding: 20px;
-  color: var(--ink);
-  background: rgba(243, 240, 255, 0.45);
-  -webkit-backdrop-filter: blur(8px) saturate(1.15);
-  backdrop-filter: blur(8px) saturate(1.15);
-  border-radius: 20px;
-}
-.empty__blob {
-  position: absolute;
-  width: 260px;
-  height: 260px;
-  border-radius: 50%;
-  filter: blur(40px);
-  opacity: 0.35;
-  pointer-events: none;
-}
-.empty__blob--a { background: var(--brand-light); top: -60px; left: -40px; animation: drift 9s ease-in-out infinite; }
-.empty__blob--b { background: #8fb4ff; bottom: -80px; right: -30px; animation: drift 11s ease-in-out infinite reverse; }
-@keyframes drift { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(40px, 30px); } }
+svg{width:300px;max-width:80%;height:auto;overflow:visible}
 
-/* ---------- الكارت + الإطار المتحرك ---------- */
-.card {
-  position: relative;
-  width: min(400px, 100%);
-  border-radius: 26px;
-  overflow: hidden;
-  box-shadow: 0 24px 60px rgba(75, 39, 168, 0.18);
+h1{margin:26px 0 12px;font-size:32px;font-weight:800;color:var(--ink)}
+h1 span{
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
 }
-.card::before {
-  content: '';
-  position: absolute;
-  inset: -60%;
-  background: conic-gradient(from 0deg, transparent 0 62%, var(--brand) 80%, var(--brand-light) 92%, transparent 100%);
-  animation: spin 4.5s linear infinite;
+p{max-width:340px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.7}
+
+
+/* ===== الحركات ===== */
+.clip{animation:float 3.2s ease-in-out infinite}
+.dot{animation:float 3s ease-in-out infinite}
+
+.glow,.shadow,.mag,.heart{transform-box:fill-box;transform-origin:center}
+.glow{animation:glow 3.2s ease-in-out infinite}
+.shadow{animation:shadow 3.2s ease-in-out infinite}
+.mag{animation:scan 4s ease-in-out infinite}
+
+.ecg{stroke-dasharray:1;animation:ecg 4s ease-in-out infinite}
+.heart{stroke-dasharray:1;animation:heart 6s ease-in-out infinite}
+
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glow{50%{transform:scale(1.12);opacity:.7}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.5}}
+@keyframes scan{50%{transform:translate(-45px,12px) rotate(-6deg)}}
+
+@keyframes ecg{
+  0%{stroke-dashoffset:1;opacity:1}
+  40%,88%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:0;opacity:0}
 }
-.card::after {
-  content: '';
-  position: absolute;
-  inset: 2px;
-  border-radius: 24px;
-  background: rgba(255, 255, 255, 0.9);
+
+@keyframes heart{
+  0%{stroke-dashoffset:1;fill-opacity:0;transform:scale(.9)}
+  30%{stroke-dashoffset:0;fill-opacity:0}
+  42%{fill-opacity:1;transform:scale(1.25)}
+  50%{transform:scale(1)}
+  60%{transform:scale(1.14)}
+  66%{transform:scale(1)}
+  90%{stroke-dashoffset:0;fill-opacity:1;opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(.8)}
 }
-.card__body {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 26px 28px 30px;
-}
-@keyframes spin { to { transform: rotate(360deg); } }
 
-/* ---------- الرسمة ---------- */
-.stage { width: 170px; height: 186px; }
-svg { width: 100%; height: 100%; overflow: visible; }
-
-.float { animation: float 4s ease-in-out infinite; }
-.shield {
-  fill: rgba(228, 218, 251, 0.55);
-  stroke: var(--brand);
-  stroke-width: 4.5;
-  stroke-linejoin: round;
-  stroke-dasharray: 9 8;
-  animation: march 14s linear infinite;
-}
-.ghost { fill: var(--brand); opacity: 0.2; }
-.lens { animation: scan 4s ease-in-out infinite; }
-.lens__glass { fill: rgba(255, 255, 255, 0.6); stroke: var(--brand); stroke-width: 4.5; }
-.lens__handle { stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
-.shadow { fill: var(--brand); opacity: 0.16; transform-box: fill-box; transform-origin: center; animation: shadow 4s ease-in-out infinite; }
-.spark path { stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; fill: none; }
-.spark, .dot { transform-box: fill-box; transform-origin: center; opacity: 0; }
-.dot { fill: var(--brand); }
-.s1 { animation: twinkle 3s ease-in-out infinite; }
-.s2 { animation: twinkle 3s ease-in-out 1.2s infinite; }
-.d1 { animation: twinkle 3s ease-in-out 0.6s infinite; }
-.d2 { animation: twinkle 3s ease-in-out 1.8s infinite; }
-
-@keyframes float   { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-@keyframes shadow  { 0%, 100% { transform: scaleX(1); opacity: 0.16; } 50% { transform: scaleX(0.75); opacity: 0.08; } }
-@keyframes march   { to { stroke-dashoffset: -170; } }
-@keyframes scan    { 0%, 100% { transform: translate(-16px, -6px) rotate(-6deg); } 50% { transform: translate(8px, 8px) rotate(6deg); } }
-@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 0.9; transform: scale(1); } }
-
-/* ---------- النصوص ---------- */
-.title { margin: 4px 0 4px; font-size: 1.2rem; font-weight: 700; }
-.msg { margin: 0; font-size: 0.92rem; color: var(--muted); max-width: 300px; line-height: 1.5; }
-
-/* ---------- الخطوط اللامعة ---------- */
-.lines { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 20px; width: 100%; }
-.lines i { display: block; height: 8px; border-radius: 6px; background: var(--brand-soft); position: relative; overflow: hidden; }
-.lines i:nth-child(1) { width: 78%; }
-.lines i:nth-child(2) { width: 58%; }
-.lines i:nth-child(3) { width: 38%; }
-.lines i::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
-  transform: translateX(-100%);
-  animation: shimmer 1.8s ease-in-out infinite;
-}
-.lines i:nth-child(2)::after { animation-delay: 0.15s; }
-.lines i:nth-child(3)::after { animation-delay: 0.3s; }
-@keyframes shimmer { to { transform: translateX(100%); } }
-
-@media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; }
-  .spark, .dot { opacity: 0.6; }
-  .card::before { background: var(--brand); }
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .heart,.ecg{stroke-dashoffset:0}
 }

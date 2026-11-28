@@ -1,40 +1,57 @@
-<div class="empty" role="status">
-  <span class="empty__blob empty__blob--a"></span>
-  <span class="empty__blob empty__blob--b"></span>
-
+<div class="page">
   <div class="card">
-    <div class="card__body">
-      <div class="stage">
-        <svg viewBox="0 0 160 176" aria-hidden="true">
-          <ellipse class="shadow" cx="80" cy="162" rx="30" ry="5" />
+    <svg viewBox="0 0 300 260" role="img" aria-label="No data">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#a855f7"/>
+          <stop offset="1" stop-color="#ec4899"/>
+        </linearGradient>
+        <linearGradient id="gx" gradientUnits="userSpaceOnUse" x1="114" x2="192">
+          <stop offset="0" stop-color="#a855f7"/>
+          <stop offset="1" stop-color="#ec4899"/>
+        </linearGradient>
+        <radialGradient id="gl">
+          <stop offset="0" stop-color="#ec4899" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
 
-          <g class="spark s1"><path d="M22 52 v10 M17 57 h10" /></g>
-          <g class="spark s2"><path d="M140 36 v8 M136 40 h8" /></g>
-          <circle class="dot d1" cx="134" cy="104" r="3" />
-          <circle class="dot d2" cx="26" cy="112" r="2.5" />
+      <!-- الخلفية: glow + ظل + نقط -->
+      <ellipse class="glow" cx="150" cy="120" rx="125" ry="115" fill="url(#gl)"/>
+      <ellipse class="shadow" cx="150" cy="238" rx="48" ry="7" fill="#a855f7" opacity=".25"/>
 
-          <g class="float">
-            <path class="shield" d="M80 20 L128 38 V78 C128 110 108 132 80 144 C52 132 32 110 32 78 V38 Z" />
-            <g class="ghost">
-              <path d="M80 52 L108 67 H52 Z" />
-              <rect x="58" y="72" width="8" height="28" rx="1.5" />
-              <rect x="71" y="72" width="8" height="28" rx="1.5" />
-              <rect x="84" y="72" width="8" height="28" rx="1.5" />
-              <rect x="97" y="72" width="8" height="28" rx="1.5" />
-              <rect x="52" y="104" width="56" height="5" rx="1.5" />
-              <rect x="47" y="112" width="66" height="5" rx="1.5" />
-            </g>
-            <g class="lens">
-              <circle cx="86" cy="86" r="17" class="lens__glass" />
-              <path d="M98 98 L112 112" class="lens__handle" />
-            </g>
-          </g>
-        </svg>
-      </div>
+      <circle class="dot" cx="42" cy="22" r="7" fill="#c04fd0"/>
+      <circle class="dot" cx="262" cy="92" r="4.5" fill="#c04fd0" style="animation-delay:-1s"/>
+      <circle class="dot" cx="28" cy="192" r="6" fill="#d98ad8" style="animation-delay:-2s"/>
+      <circle class="dot" cx="257" cy="20" r="9" fill="none" stroke="#ec4899" stroke-width="3" style="animation-delay:-.5s"/>
 
-      <h3 class="title">No data found</h3>
-      <p class="msg">There's nothing to show here yet. New records will appear as soon as they're available.</p>
-      <div class="lines" aria-hidden="true"><i></i><i></i><i></i></div>
-    </div>
+      <!-- القلب -->
+      <path class="heart" pathLength="1" fill="url(#g)" stroke="url(#g)" stroke-width="3"
+            stroke-linejoin="round"
+            d="M45 168C20 148 12 134 12 123C12 112 21 106 30 106C37 106 42 110 45 115C48 110 53 106 60 106C69 106 78 112 78 123C78 134 70 148 45 168Z"/>
+
+      <!-- الورقة -->
+      <g class="clip">
+        <rect x="104" y="30" width="104" height="146" rx="22" fill="#fff" stroke="#e3d3fd" stroke-width="3"/>
+        <rect x="102" y="16" width="70" height="28" rx="14" fill="url(#g)"/>
+        <rect x="123" y="58" width="68" height="11" rx="5.5" fill="#ebe4fd"/>
+        <rect x="123" y="84" width="46" height="11" rx="5.5" fill="#ebe4fd"/>
+        <rect x="123" y="108" width="62" height="11" rx="5.5" fill="#ebe4fd"/>
+
+        <!-- خط النبض -->
+        <path class="ecg" pathLength="1" fill="none" stroke="url(#gx)" stroke-width="3.5"
+              stroke-linecap="round" stroke-linejoin="round"
+              d="M114 148H147L154 133L163 162L170 148H192"/>
+
+        <!-- العدسة -->
+        <g class="mag">
+          <circle cx="236" cy="132" r="27" fill="#fff" fill-opacity=".35" stroke="url(#g)" stroke-width="9"/>
+          <path d="M254 154l30 28" stroke="url(#g)" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </g>
+    </svg>
+
+    <h1>No <span>data</span> found</h1>
+    <p>There's nothing to show here yet. Try adjusting your filters or check back in a moment.</p>
   </div>
 </div>
