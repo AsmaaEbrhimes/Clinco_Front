@@ -1,0 +1,196 @@
+.page {
+  --text: #0f172a;
+  --muted: #5b6785;
+  --stroke: rgba(15, 23, 42, 0.08);
+
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+  overflow: hidden;
+  background: #f3f6fd;
+  color: var(--text);
+  font-family: 'Cairo', system-ui, sans-serif;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.32;
+  background: var(--accent);
+  transition: background 0.8s;
+  animation: float 18s ease-in-out infinite;
+
+  &.b1 { width: 460px; height: 460px; top: -120px; right: -100px; }
+  &.b2 {
+    width: 400px; height: 400px;
+    bottom: -140px; left: -80px;
+    background: var(--accent2);
+    animation-delay: -6s;
+  }
+}
+
+main {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1040px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 800; margin: 0; }
+  h1 span {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  p { color: var(--muted); margin-top: 10px; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  position: relative;
+  text-align: start;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 28px 22px 24px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+  backdrop-filter: blur(18px);
+  overflow: hidden;
+  transition: transform 0.25s, border-color 0.3s, box-shadow 0.3s;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--c) 28%, transparent),
+      transparent 70%
+    );
+  }
+  &:hover::before { opacity: 1; }
+
+  &:hover { transform: translateY(-6px); border-color: var(--c); }
+
+  &.active {
+    background: #fff;
+    border-color: var(--c);
+    box-shadow: 0 0 0 1px var(--c),
+                0 20px 50px color-mix(in srgb, var(--c) 30%, transparent);
+  }
+
+  .icon {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--c), var(--c2));
+    transition: transform 0.3s;
+
+    svg {
+      width: 30px; height: 30px;
+      fill: none; stroke: #fff; stroke-width: 1.8;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+  }
+  &:hover .icon { transform: scale(1.08) rotate(-4deg); }
+
+  h2 { margin: 0 0 4px; font-size: 21px; font-weight: 700; }
+
+  .en {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--c);
+    direction: ltr;
+    text-align: right;
+  }
+
+  p { margin: 0; font-size: 14px; line-height: 1.8; color: var(--muted); }
+
+  .tick {
+    position: absolute;
+    top: 18px;
+    inset-inline-end: 18px;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--stroke);
+    border-radius: 50%;
+    transition: all 0.3s;
+
+    svg {
+      width: 15px; height: 15px;
+      fill: none; stroke: #fff; stroke-width: 3;
+      stroke-dasharray: 24;
+      stroke-dashoffset: 24;
+      transition: stroke-dashoffset 0.4s 0.1s;
+    }
+  }
+  &.active .tick { background: var(--c); border-color: var(--c); }
+  &.active .tick svg { stroke-dashoffset: 0; }
+}
+
+.actions {
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.cta {
+  min-width: 280px;
+  padding: 16px 36px;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  font: 700 17px 'Cairo', sans-serif;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: transform 0.2s, opacity 0.3s;
+
+  &:hover:not(:disabled) { transform: translateY(-3px); }
+  &:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+}
+
+.hint { font-size: 13px; color: var(--muted); }
+
+
+
+.buttons{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+@keyframes float {
+  50% { transform: translate(40px, -50px) scale(1.1); }
+}

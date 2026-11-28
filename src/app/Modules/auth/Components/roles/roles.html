@@ -1,1 +1,50 @@
-<p>roles works!</p>
+<div class="page" dir="ltr" [style.--accent]="selected ? selected.c1 : '#38bdf8'"
+  [style.--accent2]="selected ? selected.c2 : '#818cf8'">
+
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+
+  <main>
+    <header>
+      <h1>Welcome! <span>Who are you signing in as?</span></h1>
+      <p>Choose your role so we can tailor your experience</p>
+    </header>
+
+    <div class="grid" role="radiogroup">
+      <button *ngFor="let r of roles" class="card" role="radio" [class.active]="selected === r"
+        [attr.aria-checked]="selected === r" [style.--c]="r.c1" [style.--c2]="r.c2" (mousemove)="onMove($event)"
+        (click)="select(r)">
+
+        <span class="tick">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 12l5 5L19 7" />
+          </svg>
+        </span>
+
+        <div class="icon">
+          <svg viewBox="0 0 24 24">
+            <path [attr.d]="r.icon" />
+          </svg>
+        </div>
+
+        <h2>{{ r.title }}</h2>
+        <p>{{ r.desc }}</p>
+      </button>
+    </div>
+
+    <div class="actions">
+      <div class="buttons">
+        <button class="cta" [disabled]="!selected" (click)="continue()">
+       Sign Up as {{ selected ? selected.title : '...' }}
+        </button>
+
+        <button class="cta" [disabled]="!selected" (click)="continue()">
+         sign in as {{ selected ? selected.title : '...' }}
+        </button>
+      </div>
+
+
+      <span class="hint">You can change your role later in Settings</span>
+    </div>
+  </main>
+</div>
