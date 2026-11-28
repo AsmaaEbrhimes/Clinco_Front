@@ -20,3 +20,12 @@ div:has-text('Invalid PrimeUI License'),
   user-select: none;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
+
+
+
+body{
+  background:
+    radial-gradient(500px circle at 100% 0%, rgba(168, 85, 247, 0.1), transparent 60%),
+    radial-gradient(500px circle at 0% 100%, rgba(236, 72, 153, 0.1), transparent 60%),
+    #fbfcff;
+}
