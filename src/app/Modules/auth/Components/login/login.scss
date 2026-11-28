@@ -7,6 +7,7 @@ $border: #dfe5f3;
 .shell {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
+  align-items: center;
   min-height: 100vh;
   color: $text;
 }
@@ -38,7 +39,7 @@ $border: #dfe5f3;
   .sub { margin: 8px 0 28px; color: $muted; }
 }
 
-.field {
+.Group {
   margin-bottom: 18px;
 
   label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
@@ -140,6 +141,4 @@ a { color: $accent; font-weight: 600; text-decoration: none; &:hover { text-deco
 /* موبايل */
 @media (max-width: 900px) {
   .shell { grid-template-columns: 1fr; }
-  .visual { display: none; }
-  .box { padding: 28px 20px; }
 }
