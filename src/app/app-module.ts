@@ -3,6 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { SharedModule } from './shared/shared-module';
+import { CoreModule } from './core/core-module';
 
 @NgModule({
   declarations: [
@@ -11,8 +12,10 @@ import { SharedModule } from './shared/shared-module';
   imports: [
     BrowserModule,
     AppRoutingModule,
-    SharedModule
+    SharedModule,
+    CoreModule,
   ],
+  
   providers: [
     provideBrowserGlobalErrorListeners(),
   ],
