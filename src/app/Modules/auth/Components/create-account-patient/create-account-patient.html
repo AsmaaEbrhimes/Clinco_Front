@@ -1,1 +1,56 @@
-<p>create-account-patient works!</p>
+<div class="shell">
+<app-shabe></app-shabe>
+
+
+  <section class="formside">
+    <form class="box">
+      <h1>Welcome back 👋</h1>
+      <p class="sub">Sign in to continue to your account</p>
+
+
+      <div class="flex_group">
+
+        <div class="Group">
+          <label>Name</label>
+          <input type="text"  placeholder="John Doe" />
+        </div>
+
+        <div class="Group">
+          <label>Email</label>
+          <input type="email"  placeholder="you@example.com" />
+        </div>
+      </div>
+
+
+      <div class="flex_group">
+
+        <div class="Group">
+          <label>Phone Number</label>
+          <input type="text" placeholder="123-456-7890" />
+        </div>
+
+        <div class="Group">
+          <label>Age</label>
+          <input type="number" placeholder="20" />
+        </div>
+      </div>
+
+
+
+
+
+
+
+      <div class="Group">
+        <label>Password</label>
+          <input type="password"  placeholder="••••••••" />
+      </div>
+
+
+      <button class="cta" type="submit">Sign Up</button>
+
+      <p class="foot">I Have An Account <a [routerLink]="['/login']">Sign In</a></p>
+    </form>
+  </section>
+</div>
+
