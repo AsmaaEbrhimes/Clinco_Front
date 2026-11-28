@@ -211,3 +211,51 @@ header {
 @keyframes float {
   50% { transform: translate(40px, -50px) scale(1.1); }
 }
+
+
+
+
+.heart-badge {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 14px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  // خلفية بيضاء ناعمة زي الكروت مع لمسة خفيفة جداً من لون الدور المختار
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, var(--accent), var(--accent2)) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--accent) 20%, transparent);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  animation: heartFloat 4s ease-in-out infinite;
+}
+
+.heart-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  filter: drop-shadow(0 6px 12px color-mix(in srgb, var(--accent) 28%, transparent));
+  transition: color 0.3s ease, filter 0.3s ease;
+  animation: heartBeat 2.2s ease-in-out infinite;
+
+  svg {
+    width: 100%;
+    height: 100%;
+    fill: currentColor; 
+  }
+}
+
+@keyframes heartFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.12); }
+  30% { transform: scale(0.97); }
+  45% { transform: scale(1.07); }
+}

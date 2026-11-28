@@ -3,6 +3,14 @@
 
   <div class="blob b1"></div>
   <div class="blob b2"></div>
+<div class="heart-badge">
+  <svg-icon
+    class="heart-icon"
+    [svgStyle]="{ 'width.px': 34, 'height.px': 34 }"
+    src="/Icons/bi--heart-pulse.svg">
+  </svg-icon>
+</div>
+
 
   <main>
     <header>
@@ -35,7 +43,7 @@
     <div class="actions">
       <div class="buttons">
         <button class="cta" [disabled]="!selected" (click)="continue()">
-       Sign Up as {{ selected ? selected.title : '...' }}
+       ← Sign Up as {{ selected ? selected.title : '...' }}
         </button>
 
         <button class="cta outline" [disabled]="!selected" (click)="continue()">
