@@ -14,17 +14,6 @@ import Aura from '@primeuix/themes/aura';
   declarations: [
     App
   ],
-  // imports: [
-  //   BrowserModule,
-  //   AppRoutingModule,
-  //   SharedModule,
-  //   CoreModule,
-  // ],
-
-  // providers: [
-  //   provideBrowserGlobalErrorListeners(),
-  // ],
-
     imports: [
     BrowserModule,
     AppRoutingModule,
