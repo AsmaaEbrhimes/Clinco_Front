@@ -9,6 +9,12 @@
   box-shadow:
     0px 18px 40px rgba(139, 92, 246, 0.14),
     0px 6px 14px rgba(139, 92, 246, 0.07);
+    background: linear-gradient(
+    135deg,
+    rgba(139, 92, 246, 0.045) 0%,
+    rgba(217, 70, 239, 0.03) 50%,
+    rgba(236, 72, 153, 0.045) 100%
+  );
   text-align: start;
   transition: 0.3s linear;
 }
