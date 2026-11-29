@@ -1,1 +1,41 @@
-<p>sidenav works!</p>
+<section class="content_menue">
+  <div class="logo_badge">
+    <button class="close_menue" (click)="onCloselMenue()">
+      <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
+    </button>
+
+
+
+    @if(!status_toggel() || isMobileOrTablet()){
+    <div>
+      <h4>The closet</h4>
+      <p>Banking Operations Dashboard</p>
+    </div>
+    }
+  </div>
+
+
+  <ul>
+    @for(item of List_Menue ; track $index){
+    <li>
+      <span class="icon-wrapper"><svg-icon [svgStyle]="{ 'width.px': 20, 'height.px': 20 }"
+          src="/Icons/vadivam--user-round.svg"></svg-icon></span>
+          
+      @if(!status_toggel() || isMobileOrTablet()){
+      <span>{{item.name}}</span>
+      }
+
+    </li>
+    }
+  </ul>
+
+
+  <button (click)="onLogOut()" class="btn_logout"><svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }"
+      src="/Icons/material-symbols-light--logout.svg"></svg-icon>
+
+    @if(!status_toggel() || isMobileOrTablet()){
+    <span> Logout</span>
+    }
+  </button>
+
+</section>
