@@ -4,9 +4,11 @@ import { CommonModule } from '@angular/common';
 import { AdminRoutingModule } from './admin-routing-module';
 import { MainAdmin } from './main-admin/main-admin';
 import { SharedModule } from '../../shared/shared-module';
+import { CreateDoctors } from './create-doctors/create-doctors';
+import { Doctors } from './doctors/doctors';
 
 @NgModule({
-  declarations: [MainAdmin],
-  imports: [CommonModule, AdminRoutingModule , SharedModule],
+  declarations: [MainAdmin, CreateDoctors, Doctors],
+  imports: [CommonModule, AdminRoutingModule, SharedModule],
 })
 export class AdminModule {}
