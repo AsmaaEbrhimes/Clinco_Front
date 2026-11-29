@@ -7,9 +7,10 @@ import { Roles } from './Components/roles/roles';
 import { Login } from './Components/login/login';
 import { Shabe } from './Components/shabe/shabe';
 import { CreateAccountPatient } from './Components/create-account-patient/create-account-patient';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [Roles, Login, Shabe, CreateAccountPatient],
-  imports: [CommonModule, AuthRoutingModule, AngularSvgIconModule],
+  imports: [CommonModule, AuthRoutingModule, AngularSvgIconModule , ReactiveFormsModule],
 })
 export class AuthModule {}
