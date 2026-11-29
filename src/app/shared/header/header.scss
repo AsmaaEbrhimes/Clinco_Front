@@ -12,10 +12,13 @@
 }
 
 .toggel_menue {
-  background-color: #4f46e5;
-  color: white;
-  padding: 3px;
-  border-radius: 7px;
+  border: navy;
+height: 40px;
+width: 40px;
+  border-radius: 50%;
+  color: #fff !important;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  box-shadow: 0 10px 22px rgba(168, 85, 247, 0.45);
   transition: 0.3s linear;
   &:hover {
     transform: scale(1.1);
