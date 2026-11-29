@@ -1,4 +1,8 @@
-import { NgModule, provideBrowserGlobalErrorListeners, provideZonelessChangeDetection } from '@angular/core';
+import {
+  NgModule,
+  provideBrowserGlobalErrorListeners,
+  provideZonelessChangeDetection,
+} from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
@@ -11,10 +15,8 @@ import { providePrimeNG } from 'primeng/config';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import Aura from '@primeuix/themes/aura';
 @NgModule({
-  declarations: [
-    App
-  ],
-    imports: [
+  declarations: [App],
+  imports: [
     BrowserModule,
     AppRoutingModule,
     AppRoutingModule,
@@ -23,7 +25,7 @@ import Aura from '@primeuix/themes/aura';
     CoreModule,
     SvgIconComponent,
     HttpClientModule,
-    AngularSvgIconModule.forRoot()
+    AngularSvgIconModule.forRoot(),
   ],
   providers: [
     provideZonelessChangeDetection(),
@@ -39,6 +41,6 @@ import Aura from '@primeuix/themes/aura';
       },
     }),
   ],
-  bootstrap: [App]
+  bootstrap: [App],
 })
-export class AppModule { }
+export class AppModule {}
