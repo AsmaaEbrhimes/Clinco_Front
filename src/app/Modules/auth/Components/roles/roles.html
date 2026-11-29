@@ -42,9 +42,12 @@
 
     <div class="actions">
       <div class="buttons">
-        <button class="cta" [disabled]="!selected" (click)="continue()">
-       ← Sign Up as {{ selected ? selected.title : '...' }}
-        </button>
+        @if(selected?.title === 'Patient') {
+
+          <button class="cta" [disabled]="!selected" (click)="signUp()">
+         ← Sign Up as {{ selected ? selected.title : '...' }}
+          </button>
+        }
 
         <button class="cta outline" [disabled]="!selected" (click)="continue()">
          sign in as {{ selected ? selected.title : '...' }}
