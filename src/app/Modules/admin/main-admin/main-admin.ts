@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 
 @Component({
   selector: 'app-main-admin',
@@ -6,4 +6,14 @@ import { Component } from '@angular/core';
   styleUrl: './main-admin.scss',
   templateUrl: './main-admin.html',
 })
-export class MainAdmin {}
+export class MainAdmin {
+   status_toggel = signal<boolean>(false);
+
+  onToggelMenue(): void {
+    this.status_toggel.update((value) => !value);
+  }
+
+  onCloseMenue(event: boolean): void {
+    this.status_toggel.set(event);
+  }
+}

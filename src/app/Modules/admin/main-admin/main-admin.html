@@ -1,1 +1,10 @@
-<!-- <app-header></app-header> -->
+<div class="menue" [class.collapsed]="status_toggel()">
+  <app-sidenav (CloseOPen)="onCloseMenue($event)" [StatusMenue]="status_toggel()"></app-sidenav>
+</div>
+
+<div class="content-dashbord" [class.collapsed]="status_toggel()">
+  <app-header (toggelMenue)="onToggelMenue()"></app-header>
+  <div class="content_outlet">
+    <router-outlet></router-outlet>
+  </div>
+</div>
