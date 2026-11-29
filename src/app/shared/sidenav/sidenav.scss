@@ -3,7 +3,138 @@
   height: 100%;
   overflow-y: auto;
   border-right: 1px solid #d4d1e3;
+  overflow-x: hidden;
 }
+
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+.brand-logo.collapsed {
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.logo-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #9353f3 0%, #e14d9a 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(180, 79, 195, 0.35);
+  position: relative;
+}
+
+.pulse-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  fill: currentColor;
+  animation: heartbeat 1.6s infinite ease-in-out;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #9353f3 0%, #e14d9a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  white-space: nowrap;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.16);
+  }
+  70% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* تأثير إضافي جذاب لما تقف بالماوس على اللوجو */
+.brand-logo:hover .logo-icon-box {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(225, 77, 154, 0.45);
+  transition: all 0.3s ease;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ul {
   padding: 10px;
@@ -17,6 +148,10 @@ ul {
     margin-bottom: 10px;
     padding: 10px;
     transition: 0.3s linear;
+    color: #7b86a6;
+    font-weight: 700;
+    font-size: 14.5px;
+          border-radius: 35px;
 
     .icon-wrapper {
       display: inline-flex;
@@ -24,10 +159,6 @@ ul {
       justify-content: center;
       width: 30px;
       height: 30px;
-      background: #ede9fe;
-      border-radius: 8px;
-      border: 1px solid #6d5ae0;
-      color: #6d5ae0;
 
       svg {
         display: block;
@@ -36,58 +167,37 @@ ul {
 
     &:hover,
     &.active {
-      background: #e6e0ff;
-      color: #6d5ae0;
-      border-inline-end: 3px solid #6d5ae0;
-      box-shadow: 0 6px 16px rgba(109, 90, 224, 0.2);
-      font-weight: 700;
-      border-radius: 7px;
-      .icon-wrapper {
-        background: #6d5ae0;
-        border-color: #6d5ae0;
-        color: white;
-        box-shadow: 0 4px 10px rgba(109, 90, 224, 0.35);
-      }
+      color: #fff !important;
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      box-shadow: 0 10px 22px rgba(168, 85, 247, 0.45);
     }
   }
 }
 
-.logo_badge {
-  border-bottom: 1px solid #d4d1e3;
-  svg {
-    width: 56px;
-    height: 56px;
-  }
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px 10px;
-  padding-bottom: 10px;
-  p {
-    color: #9faac0;
-  }
-}
 
-.shield_icon {
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 4px 10px rgba(124, 58, 237, 0.4));
-}
 
-.btn_logout {
+
+.wrapper_btn {
   position: absolute;
   bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
   width: 90%;
-  padding: 10px;
+  padding:10px 14px;
+}
+
+
+button {
   border-radius: 7px;
-  background-color: #6d5ae0;
-  color: #ffffff;
+  color: #7b86a6;
   transition: 0.3s linear;
   display: flex;
   align-items: center;
-  justify-content: center;
+  border: none;
+  background-color: transparent;
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
   span {
     margin-inline-start: 5px;
     margin-top: 0;
@@ -99,30 +209,35 @@ ul {
   }
 }
 
-
-
-
-.close_menue{
+.close_menue {
   position: absolute;
   background-color: #6d5ae0;
   color: #ffffff;
   inset-inline-end: 10px;
   top: 10px;
-  height: 32px;
-  width: 32px;
+  height: 30px;
+  width: 30px;
   border-radius: 50%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
   display: none;
-  &:hover{
+
+  &:hover {
     opacity: 0.5;
   }
 }
 
-
-@media(max-width:1200px){
-  .close_menue{
+@media (max-width: 1200px) {
+  .close_menue {
     display: block;
   }
+}
+
+li:first-child {
+  color: #fff !important;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  box-shadow: 0 10px 22px rgba(168, 85, 247, 0.45);
+  border-radius: 20px;
 }

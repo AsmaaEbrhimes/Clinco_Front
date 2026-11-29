@@ -1,17 +1,23 @@
 <section class="content_menue">
   <div class="logo_badge">
     <button class="close_menue" (click)="onCloselMenue()">
-      <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
+      <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
+        src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
     </button>
 
 
 
-    @if(!status_toggel() || isMobileOrTablet()){
-    <div>
-      <h4>The closet</h4>
-      <p>Banking Operations Dashboard</p>
+
+    <div class="brand-logo" [class.collapsed]="status_toggel() && !isMobileOrTablet()">
+      <div class="logo-icon-box">
+        <svg-icon class="pulse-icon" [svgStyle]="{ 'width.px': 26, 'height.px': 26 }" src="/Icons/bi--heart-pulse.svg">
+        </svg-icon>
+      </div>
+
+      @if(!status_toggel() || isMobileOrTablet()){
+      <span class="brand-name">Clinco</span>
+      }
     </div>
-    }
   </div>
 
 
@@ -20,7 +26,7 @@
     <li>
       <span class="icon-wrapper"><svg-icon [svgStyle]="{ 'width.px': 20, 'height.px': 20 }"
           src="/Icons/vadivam--user-round.svg"></svg-icon></span>
-          
+
       @if(!status_toggel() || isMobileOrTablet()){
       <span>{{item.name}}</span>
       }
@@ -30,12 +36,26 @@
   </ul>
 
 
-  <button (click)="onLogOut()" class="btn_logout"><svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }"
-      src="/Icons/material-symbols-light--logout.svg"></svg-icon>
+  <div class="wrapper_btn">
 
-    @if(!status_toggel() || isMobileOrTablet()){
-    <span> Logout</span>
-    }
-  </button>
+    <button (click)="onLogOut()" class="btn_logout"><svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }"
+        src="/Icons/ep--setting.svg"></svg-icon>
+
+      @if(!status_toggel() || isMobileOrTablet()){
+      <span>Setting</span>
+      }
+    </button>
+
+
+
+    <button (click)="onLogOut()" class="btn_logout"><svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }"
+        src="/Icons/material-symbols-light--logout.svg"></svg-icon>
+
+      @if(!status_toggel() || isMobileOrTablet()){
+      <span> Sign Out</span>
+      }
+    </button>
+  </div>
+
 
 </section>
