@@ -1,11 +1,105 @@
 .content_menue {
+  --c1: #a855f7;
+  --c2: #ec4899;
+
   position: relative !important;
   height: 100%;
-  overflow-y: auto;
-  border-right: 1px solid #d4d1e3;
-  overflow-x: hidden;
+  overflow: hidden;
+  background-color: #fff;
+  isolation: isolate;
+  border-right: none;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: -90px;
+    inset-inline-end: -90px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, var(--c1), var(--c2) 70%);
+    filter: blur(38px);
+    opacity: 0.28;
+    z-index: -1;
+    pointer-events: none;
+    animation: orbitTop 14s ease-in-out infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    inset-inline-start: -100px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 70% 70%, var(--c2), var(--c1) 70%);
+    filter: blur(42px);
+    opacity: 0.25;
+    z-index: -1;
+    pointer-events: none;
+    animation: orbitBottom 17s ease-in-out infinite;
+  }
 }
 
+@keyframes orbitTop {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 50% 50% 50% 50%;
+    filter: blur(38px) hue-rotate(0deg);
+  }
+  25% {
+    transform: translate(-60px, 80px) scale(1.15) rotate(90deg);
+    border-radius: 60% 40% 55% 45%;
+  }
+  50% {
+    transform: translate(-120px, 30px) scale(0.9) rotate(180deg);
+    border-radius: 45% 55% 40% 60%;
+    filter: blur(44px) hue-rotate(-20deg);
+  }
+  75% {
+    transform: translate(-40px, 140px) scale(1.2) rotate(270deg);
+    border-radius: 55% 45% 60% 40%;
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(360deg);
+    border-radius: 50% 50% 50% 50%;
+    filter: blur(38px) hue-rotate(0deg);
+  }
+}
+
+@keyframes orbitBottom {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    border-radius: 50% 50% 50% 50%;
+    filter: blur(42px) hue-rotate(0deg);
+  }
+  25% {
+    transform: translate(70px, -90px) scale(0.9) rotate(-90deg);
+    border-radius: 45% 55% 60% 40%;
+  }
+  50% {
+    transform: translate(130px, -30px) scale(1.2) rotate(-180deg);
+    border-radius: 60% 40% 45% 55%;
+    filter: blur(36px) hue-rotate(20deg);
+  }
+  75% {
+    transform: translate(40px, -150px) scale(1) rotate(-270deg);
+    border-radius: 40% 60% 55% 45%;
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(-360deg);
+    border-radius: 50% 50% 50% 50%;
+    filter: blur(42px) hue-rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content_menue::before,
+  .content_menue::after {
+    animation: none;
+  }
+}
 
 .brand-logo {
   display: flex;
@@ -77,64 +171,11 @@
   }
 }
 
-/* تأثير إضافي جذاب لما تقف بالماوس على اللوجو */
 .brand-logo:hover .logo-icon-box {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(225, 77, 154, 0.45);
   transition: all 0.3s ease;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ul {
   padding: 10px;
@@ -151,7 +192,7 @@ ul {
     color: #7b86a6;
     font-weight: 700;
     font-size: 14.5px;
-          border-radius: 35px;
+    border-radius: 35px;
 
     .icon-wrapper {
       display: inline-flex;
@@ -174,58 +215,47 @@ ul {
   }
 }
 
-
-
-
 .wrapper_btn {
   position: absolute;
   bottom: 10px;
   width: 90%;
-  padding:10px 14px;
-}
+  padding: 10px 14px;
+  button {
+    border-radius: 7px;
+    color: #7b86a6;
+    transition: 0.3s linear;
+    display: flex;
+    align-items: center;
+    border: none;
+    background-color: transparent;
+    font-size: 15px;
+    font-weight: 700;
+    margin-top: 15px;
+    padding: 10px;
+    width: 100%;
+    span {
+      margin-inline-start: 5px;
+      margin-top: 0;
+    }
 
-
-button {
-  border-radius: 7px;
-  color: #7b86a6;
-  transition: 0.3s linear;
-  display: flex;
-  align-items: center;
-  border: none;
-  background-color: transparent;
-  font-size: 15px;
-  font-weight: 700;
-  margin-top: 15px;
-  padding: 10px;
-  width: 100%;
-  span {
-    margin-inline-start: 5px;
-    margin-top: 0;
-  }
-
-  &:hover {
-    bottom: 20px;
-    box-shadow: 0 0 10px #6d5ae0;
+    &:hover {
+      bottom: 20px;
+      box-shadow: 0 0 10px #6d5ae0;
+    }
   }
 }
 
 .close_menue {
   position: absolute;
-  background-color: #6d5ae0;
-  color: #ffffff;
+  color: #6d5ae0;
   inset-inline-end: 10px;
   top: 10px;
-  height: 30px;
-  width: 30px;
-  border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
+  background-color: transparent;
+  border: none;
   display: none;
-
+  transition: 0.3s linear;
   &:hover {
-    opacity: 0.5;
+    transform: rotate(360deg);
   }
 }
 
