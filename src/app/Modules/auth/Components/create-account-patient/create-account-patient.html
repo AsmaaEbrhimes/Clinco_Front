@@ -3,7 +3,7 @@
 
 
   <section class="formside">
-    <form class="box">
+    <form class="box" [formGroup]="Form()" (ngSubmit)="onSubmit()">
       <h1>Welcome back 👋</h1>
       <p class="sub">Sign Up to continue to your account</p>
 
@@ -13,13 +13,28 @@
         <!-- Name -->
         <div class="Group">
           <label>Name</label>
-          <input type="text" placeholder="John Doe" />
+          <input formControlName="name" type="text" placeholder="John Doe" />
+          @if (getControlName('name')?.touched && getControlName('name')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
         </div>
 
         <!-- Email -->
         <div class="Group">
           <label>Email</label>
-          <input type="email" placeholder="you@example.com" />
+          <input formControlName="email" type="email" placeholder="you@example.com" />
+          @if (getControlName('email')?.touched && getControlName('email')?.invalid) {
+          <div class="wrapper-error">
+            @if (getControlName('email')?.hasError('required')) {
+            <small class="error">*This Field Is Required</small>
+            }
+            @if (getControlName('email')?.hasError('email')) {
+            <small class="error">*Please enter a valid email address</small>
+            }
+          </div>
+          }
         </div>
       </div>
 
@@ -30,7 +45,12 @@
         <!-- Password -->
         <div class="Group">
           <label>Password</label>
-          <input type="password" placeholder="••••••••" />
+          <input formControlName="password" type="password" placeholder="••••••••" />
+           @if (getControlName('password')?.touched && getControlName('password')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
         </div>
 
 
@@ -38,7 +58,12 @@
         <!-- Age -->
         <div class="Group">
           <label>Age</label>
-          <input type="number" placeholder="20" />
+          <input formControlName="age" type="number" placeholder="20" />
+           @if (getControlName('age')?.touched && getControlName('age')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
         </div>
       </div>
 
@@ -46,7 +71,12 @@
       <!-- Phone Number -->
       <div class="Group">
         <label>Phone Number</label>
-        <input type="tel" placeholder="123-456-7890" />
+        <input formControlName="phoneNumber" type="tel" placeholder="123-456-7890" />
+         @if (getControlName('phoneNumber')?.touched && getControlName('phoneNumber')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
