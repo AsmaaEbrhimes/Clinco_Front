@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './create-account-patient.scss',
   templateUrl: './create-account-patient.html',
 })
-export class CreateAccountPatient {}
+export class CreateAccountPatient {
+  
+}
