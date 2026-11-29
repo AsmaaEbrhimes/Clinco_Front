@@ -1,21 +1,35 @@
 <div class="shell">
   <app-shabe></app-shabe>
   <section class="formside">
-    <form class="box">
+    <form class="box" [formGroup]="Form()" (ngSubmit)="onSubmit()">
       <h1>Welcome back 👋</h1>
       <p class="sub">Sign in to continue to your account</p>
 
+      <!-- Email -->
       <div class="Group">
         <label>Email</label>
-        <input type="email" placeholder="you@example.com" />
+        <input formControlName="email" type="email" placeholder="you@example.com" />
+        @if (getControlName('email')?.touched && getControlName('email')?.invalid) {
+        <div class="wrapper-error">
+          @if (getControlName('email')?.hasError('required')) {
+          <small class="error">*This Field Is Required</small>
+          }
+          @if (getControlName('email')?.hasError('email')) {
+          <small class="error">*Please enter a valid email address</small>
+          }
+        </div>
+        }
       </div>
 
+      <!-- Password -->
       <div class="Group">
         <label>Password</label>
-        <div class="pass">
-          <input />
-          <button type="button"></button>
+        <input formControlName="password" />
+        @if (getControlName('password')?.touched && getControlName('password')?.invalid) {
+        <div class="wrapper-error">
+          <small class="error">*This Fild Is Reqiured</small>
         </div>
+        }
       </div>
 
       <div class="row">

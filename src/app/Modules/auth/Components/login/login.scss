@@ -1,3 +1,5 @@
+@use"../../../../../GlopalStyle.scss";
+
 $accent: #a855f7;
 $accent2: #ec4899;
 $text: #0f172a;
@@ -67,23 +69,6 @@ $border: #dfe5f3;
   }
 }
 
-.pass {
-  position: relative;
-
-  input { padding-inline-end: 70px; }
-
-  button {
-    position: absolute;
-    inset-inline-end: 14px;
-    top: 50%;
-    transform: translateY(-50%);
-    border: 0;
-    background: none;
-    color: $accent;
-    font-weight: 600;
-    cursor: pointer;
-  }
-}
 
 .row {
   display: flex;
