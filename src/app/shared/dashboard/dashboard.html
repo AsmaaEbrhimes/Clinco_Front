@@ -1,5 +1,5 @@
 <div class="menue" [class.collapsed]="status_toggel()">
-  <app-sidenav (CloseOPen)="onCloseMenue($event)" [StatusMenue]="status_toggel()"></app-sidenav>
+  <app-sidenav (CloseOPen)="onCloseMenue($event)" [StatusMenue]="status_toggel()" [Menue]="SideNav()"></app-sidenav>
 </div>
 
 <div class="content-dashbord" [class.collapsed]="status_toggel()">

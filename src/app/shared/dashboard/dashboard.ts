@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, Input, signal } from '@angular/core';
 
 @Component({
   selector: 'app-dashboard',
@@ -7,7 +7,12 @@ import { Component, signal } from '@angular/core';
   templateUrl: './dashboard.html',
 })
 export class Dashboard {
-   status_toggel = signal<boolean>(false);
+  status_toggel = signal<boolean>(false);
+  SideNav = signal<boolean>(false);
+  @Input()
+  set ContentSideNav(value: any) {
+    this.SideNav.set(value);
+  }
 
   onToggelMenue(): void {
     this.status_toggel.update((value) => !value);
