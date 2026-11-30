@@ -1,3 +1,4 @@
+import { Core } from '../../../core/Servies/core';
 import { Data } from './../../../core/Servies/data';
 import { Component, OnInit, signal } from '@angular/core';
 
@@ -12,7 +13,7 @@ export class Doctors implements OnInit {
     this.getAllDoctors();
   }
 
-  constructor(private Data: Data) {}
+  constructor(private Data: Data , private Core:Core) {}
 
   data = signal<any>([]);
   pageNumber = signal<number>(1);
@@ -24,6 +25,7 @@ export class Doctors implements OnInit {
 
     this.Data.get('AcountDoctor/GetAllDoctors', params).subscribe((res:any) => {
       this.data.set(res?.items);
+      this.Core.originalDataStore.set(res?.items)
       this.bodyTabel();
     });
   }
