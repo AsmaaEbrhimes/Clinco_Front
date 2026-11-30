@@ -14,6 +14,7 @@ import { PaginatorModule, Paginator } from 'primeng/paginator';
 import { Sidenav } from './sidenav/sidenav';
 import { Header } from './header/header';
 import { Dashboard } from './dashboard/dashboard';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -36,6 +37,7 @@ import { Dashboard } from './dashboard/dashboard';
     SvgIconComponent,
     PaginatorModule,
     Paginator,
+    RouterModule
   ],
   exports: [
     Success,
@@ -47,6 +49,7 @@ import { Dashboard } from './dashboard/dashboard';
     LoaderComponent,
     Sidenav,
     Header,
+    Dashboard
   ],
   providers: [DatePipe],
 })
