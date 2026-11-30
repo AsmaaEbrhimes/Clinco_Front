@@ -10,14 +10,13 @@ import { AngularSvgIconModule } from 'angular-svg-icon';
 import { LoaderComponent } from './loader/loader.component';
 import { Telephone } from './telephone/telephone';
 import { SvgIconComponent } from 'angular-svg-icon';
-import { PaginatorModule  , Paginator} from 'primeng/paginator';
+import { PaginatorModule, Paginator } from 'primeng/paginator';
 import { Sidenav } from './sidenav/sidenav';
 import { Header } from './header/header';
-
-
+import { Dashboard } from './dashboard/dashboard';
 
 @NgModule({
- declarations: [
+  declarations: [
     Success,
     NoData,
     Error,
@@ -26,10 +25,29 @@ import { Header } from './header/header';
     LoaderComponent,
     Telephone,
     Sidenav,
-    Header
+    Header,
+    Dashboard,
   ],
-  imports: [CommonModule, AsyncPipe, TableModule, AngularSvgIconModule , SvgIconComponent , PaginatorModule , Paginator],
-  exports: [Success, NoData, Error, Tabel, SearchComponent,Telephone , LoaderComponent , Sidenav , Header],
+  imports: [
+    CommonModule,
+    AsyncPipe,
+    TableModule,
+    AngularSvgIconModule,
+    SvgIconComponent,
+    PaginatorModule,
+    Paginator,
+  ],
+  exports: [
+    Success,
+    NoData,
+    Error,
+    Tabel,
+    SearchComponent,
+    Telephone,
+    LoaderComponent,
+    Sidenav,
+    Header,
+  ],
   providers: [DatePipe],
 })
 export class SharedModule {}
