@@ -8,9 +8,10 @@ import { Component } from '@angular/core';
 })
 export class MainAdmin {
   Admin = [
-    {Name:"Add Doctors",Icon:"/Icons/healthicons--doctor-female-outline.svg",Route:"/Admin"},
-    {Name:"Add Receptionist",Icon:"/Icons/icon-park-outline--appointment.svg",Route:""},
+    {Name:"Doctors",Icon:"/Icons/healthicons--doctor-female-outline.svg",Route:"/Admin"},
+    {Name:"Receptionist",Icon:"/Icons/icon-park-outline--appointment.svg",Route:""},
     {Name:"Feedback",Icon:"/Icons/codicon--feedback.svg",Route:""},
     {Name:"Inventory",Icon:"/Icons/si--ai-inventory-line.svg",Route:""},
+    {Name:"patients",Icon:"/Icons/guidance--in-patient.svg",Route:""},
   ];
 }
