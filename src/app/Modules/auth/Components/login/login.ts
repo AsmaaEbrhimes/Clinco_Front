@@ -1,6 +1,6 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Data } from './../../../../core/Servies/data';
 
 @Component({
@@ -20,6 +20,7 @@ export class Login implements OnInit {
     private FB: FormBuilder,
     private ActivatedRoute: ActivatedRoute,
     private Data: Data,
+    private Route:Router
   ) {}
 
   //=========================Varibels===============================//
@@ -51,6 +52,7 @@ export class Login implements OnInit {
 
     this.Data.post('Auth/Login', this.Form()?.value).subscribe((res:any) => {
       sessionStorage.setItem("token",res.token)
+      this.Route.navigate(['/Admin'])
     });
   }
 
