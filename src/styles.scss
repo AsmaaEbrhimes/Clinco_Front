@@ -31,3 +31,36 @@ background:
     #fcfaff;
     // direction: rtl;
 }
+
+
+
+::-webkit-scrollbar {
+  height: 4px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #e6e2e2;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  height: 1px;
+  background-color: #bebbbb;
+}
+::-webkit-scrollbar {
+  height: 4px;
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #e6e2e2;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  height: 1px;
+  background-color: #bebbbb;
+}
