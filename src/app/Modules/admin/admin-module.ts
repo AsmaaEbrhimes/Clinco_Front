@@ -6,9 +6,10 @@ import { MainAdmin } from './main-admin/main-admin';
 import { SharedModule } from '../../shared/shared-module';
 import { CreateDoctors } from './create-doctors/create-doctors';
 import { Doctors } from './doctors/doctors';
+import { AngularSvgIconModule } from 'angular-svg-icon';
 
 @NgModule({
   declarations: [MainAdmin, CreateDoctors, Doctors],
-  imports: [CommonModule, AdminRoutingModule, SharedModule],
+  imports: [CommonModule, AdminRoutingModule, SharedModule , AngularSvgIconModule],
 })
 export class AdminModule {}
