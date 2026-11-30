@@ -7,13 +7,4 @@ import { Component, signal } from '@angular/core';
   templateUrl: './main-admin.html',
 })
 export class MainAdmin {
-   status_toggel = signal<boolean>(false);
-
-  onToggelMenue(): void {
-    this.status_toggel.update((value) => !value);
-  }
-
-  onCloseMenue(event: boolean): void {
-    this.status_toggel.set(event);
-  }
 }
