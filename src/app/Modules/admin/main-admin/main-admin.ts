@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-main-admin',
@@ -7,4 +7,10 @@ import { Component, signal } from '@angular/core';
   templateUrl: './main-admin.html',
 })
 export class MainAdmin {
+  Admin = [
+    {Name:"Add Doctors",Icon:"/Icons/healthicons--doctor-female-outline.svg",Route:"/Admin"},
+    {Name:"Add Receptionist",Icon:"/Icons/icon-park-outline--appointment.svg",Route:""},
+    {Name:"Feedback",Icon:"/Icons/codicon--feedback.svg",Route:""},
+    {Name:"Inventory",Icon:"/Icons/si--ai-inventory-line.svg",Route:""},
+  ];
 }
