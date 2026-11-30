@@ -8,14 +8,17 @@ import { Router } from '@angular/router';
   templateUrl: './sidenav.html',
 })
 export class Sidenav {
- constructor(
-    private Router: Router,
-  ) {}
+  constructor(private Router: Router) {}
   isMobileOrTablet = signal(false);
-    status_toggel = signal(true);
-
+  status_toggel = signal(true);
+  List_Menue = signal<any>([]);
 
   @Output() CloseOPen = new EventEmitter<boolean>();
+
+  @Input()
+  set Menue(value: any) {
+    this.List_Menue.set(value);
+  }
 
   @Input()
   set StatusMenue(value: boolean) {
@@ -39,37 +42,7 @@ export class Sidenav {
     this.CloseOPen.emit(!this.status_toggel());
   }
 
-  List_Menue = [
-    {
-      name: 'Overview',
-      Route: '/ContentDashboard',
-    },
-    {
-      name: 'Paying bills',
-      Route: '/ContentDashboard/paying_bills',
-    },
-    {
-      name: 'Cards',
-      Route: '/ContentDashboard/cards',
-    },
-    {
-      name: 'Customers',
-      Route: '/ContentDashboard/custmers',
-    },
-    {
-      name: 'Loans',
-      Route: '/ContentDashboard/loans',
-    },
-    {
-      name: 'Notifications',
-      Route: 'notifications',
-    },
 
-    {
-      name: 'Transactions',
-      Route: 'transactions',
-    },
-  ];
 
   onLogOut() {
     sessionStorage.clear();

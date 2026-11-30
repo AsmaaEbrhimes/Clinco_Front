@@ -6,7 +6,7 @@
       src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
   </button>
 
-  
+
   <div class="logo_badge">
 
 
@@ -26,13 +26,12 @@
 
 
   <ul>
-    @for(item of List_Menue ; track $index){
-    <li>
+    @for(item of List_Menue() ; track $index){
+    <li [routerLink]="item.Route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
       <span class="icon-wrapper"><svg-icon [svgStyle]="{ 'width.px': 20, 'height.px': 20 }"
-          src="/Icons/vadivam--user-round.svg"></svg-icon></span>
-
+          [src]="item?.Icon"></svg-icon></span>
       @if(!status_toggel() || isMobileOrTablet()){
-      <span>{{item.name}}</span>
+      <span>{{item?.Name}}</span>
       }
 
     </li>
