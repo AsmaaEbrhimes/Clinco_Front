@@ -1,1 +1,40 @@
-<app-tabel (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()"></app-tabel>
+<!-- <app-tabel [templates]="{ template: template,  Img:Img}" (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()">
+
+
+ <ng-template #template let-item>
+<button>eoeoeo</button>
+ </ng-template>
+
+
+
+
+  <ng-template #Img let-item>
+
+ </ng-template>
+
+
+
+</app-tabel> -->
+
+
+
+<app-tabel [templates]="{ graduationCertificatePath: certTemplate, img: imgTemplate }"
+  (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()">
+  <ng-template #certTemplate let-item>
+    @if (item?.graduationCertificatePath) {
+    <a [href]="item.graduationCertificatePath" target="_blank" rel="noopener noreferrer" class="cert-btn">
+      View Certificate
+    </a>
+    } @else {
+    <span>_</span>
+    }
+  </ng-template>
+
+  <ng-template #imgTemplate let-item>
+    @if (item?.img) {
+    <img [src]="item.img" [alt]="item.name || 'Doctor image'" class="doctor-avatar" />
+    } @else {
+    <span>_</span>
+    }
+  </ng-template>
+</app-tabel>

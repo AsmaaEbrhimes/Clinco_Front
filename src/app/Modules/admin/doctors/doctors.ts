@@ -30,10 +30,14 @@ export class Doctors implements OnInit {
 
   bodyTabel() {
     return [
-      { key: 'Full Name', value: 'fullName' },
-      { key: 'National ID', value: 'nationalId' },
+      { key: 'Graduation CertificatePath', value: 'graduationCertificatePath',  type: 'template' },
+      { key: 'Img', value: 'img' ,  type: 'template' },
+      { key: 'Full Name', value: 'name' },
+      { key: 'Email', value: 'email' },
       { key: 'Phone Number', value: 'phoneNumber' },
-      { key: 'Created At', value: 'createdAt', type: 'date', format: 'dd/MM/yyyy' },
+      { key: 'years Of Experiense', value: 'yearsOfExperiense'},
+      { key: 'national Id Number', value: 'nationalIdNumber'},
+      { key: 'Spesiallist', value: 'spesiallist'},
     ];
   }
 
@@ -42,3 +46,4 @@ export class Doctors implements OnInit {
     this.getAllDoctors();
   }
 }
+
