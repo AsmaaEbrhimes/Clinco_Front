@@ -90,13 +90,17 @@
     transition: background-color 0.2s ease, box-shadow 0.2s ease;
 
     > td {
-      padding: 16px 22px;
-      color: var(--text);
-      font-size: 13.5px;
-      font-weight: 500;
+
+   font-size: 14px;
       border: none;
-      border-bottom: 1px solid var(--border);
+
       white-space: nowrap;
+
+
+
+          color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
     }
 
     &:nth-child(even) {
