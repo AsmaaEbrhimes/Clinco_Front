@@ -8,10 +8,11 @@ import { CreateDoctors } from './create-doctors/create-doctors';
 import { Doctors } from './doctors/doctors';
 import { AngularSvgIconModule } from 'angular-svg-icon';
 import { DialogService } from 'primeng/dynamicdialog';
+import { SelectModule } from 'primeng/select';
 
 @NgModule({
   declarations: [MainAdmin, CreateDoctors, Doctors],
-  imports: [CommonModule, AdminRoutingModule, SharedModule , AngularSvgIconModule],
+  imports: [CommonModule, AdminRoutingModule, SharedModule , AngularSvgIconModule , SelectModule],
   providers: [DialogService],
 })
 export class AdminModule {}
