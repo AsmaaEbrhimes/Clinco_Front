@@ -53,15 +53,11 @@ export class Doctors implements OnInit {
     this.getAllDoctors();
   }
 
-
-
-
-
-   onOpenDilogAddDoctors() {
+  onOpenDilogAddDoctors() {
     const ref: any = this.dialogService.open(CreateDoctors, {
       width: '90%',
       style: {
-        'max-width': '800px',
+        'max-width': '500px',
         width: '100%',
         'max-height': '100vh',
       },
@@ -70,7 +66,6 @@ export class Doctors implements OnInit {
       showHeader: false,
       baseZIndex: 99999999,
       contentStyle: {
-
         padding: '0',
         'overflow-y': 'auto',
         height: 'auto',
@@ -83,5 +78,4 @@ export class Doctors implements OnInit {
       }
     });
   }
-
 }
