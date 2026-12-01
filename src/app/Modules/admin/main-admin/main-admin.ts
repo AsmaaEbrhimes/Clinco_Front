@@ -9,7 +9,7 @@ import { Component } from '@angular/core';
 export class MainAdmin {
   Admin = [
     {Name:"Doctors",Icon:"/Icons/healthicons--doctor-female-outline.svg",Route:"/Admin"},
-    {Name:"Receptionist",Icon:"/Icons/icon-park-outline--appointment.svg",Route:""},
+    {Name:"Receptionist",Icon:"/Icons/icon-park-outline--appointment.svg",Route:"/Admin/receptionist"},
     {Name:"Feedback",Icon:"/Icons/codicon--feedback.svg",Route:""},
     {Name:"Inventory",Icon:"/Icons/si--ai-inventory-line.svg",Route:""},
     {Name:"patients",Icon:"/Icons/guidance--in-patient.svg",Route:""},
