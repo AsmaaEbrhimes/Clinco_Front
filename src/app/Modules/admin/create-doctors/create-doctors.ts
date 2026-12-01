@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component ,inject } from '@angular/core';
+import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 
 @Component({
   selector: 'app-create-doctors',
@@ -6,4 +7,8 @@ import { Component } from '@angular/core';
   styleUrl: './create-doctors.scss',
   templateUrl: './create-doctors.html',
 })
-export class CreateDoctors {}
+export class CreateDoctors {
+    // ==========================Implemantion===============================//
+  private config = inject(DynamicDialogConfig);
+  public ref = inject(DynamicDialogRef);
+}

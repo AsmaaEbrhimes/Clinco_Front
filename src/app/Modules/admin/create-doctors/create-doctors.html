@@ -1,5 +1,93 @@
-<h1>er[poew[or[wpo</h1>
-<h1>er[poew[or[wpo</h1>
-<h1>er[poew[or[wpo</h1>
-<h1>er[poew[or[wpo</h1>
-<h1>er[poew[or[wpo</h1>
+<section>
+  <div class="header_dilog">
+
+    <div class="title_header">
+      <h3>Add new doctor</h3>
+      <p>Fill in the details to create a doctor account</p>
+    </div>
+
+<button (click)="ref.close()">
+    <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
+      src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
+</button>
+
+  </div>
+
+
+
+
+  <!-- Form -->
+  <form>
+
+    <!-- Profile Image -->
+    <div class="Group">
+      <input type="file" />
+    </div>
+
+    <div class="flex_group">
+
+      <!-- Name -->
+      <div class="Group">
+        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/vadivam--user-round.svg"></svg-icon>
+        <input type="text" placeholder="Name" />
+      </div>
+
+
+
+      <!-- Email -->
+      <div class="Group">
+        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/carbon--email.svg"></svg-icon>
+        <input type="email" placeholder="Email" />
+      </div>
+
+    </div>
+
+
+
+
+    <!-- Phone Number -->
+    <div class="Group">
+      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--phone.svg"></svg-icon>
+      <input type="tel" placeholder="Phone Number" />
+    </div>
+
+
+
+    <!-- National Id -->
+    <div class="Group">
+      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/andrsrxn--user-card.svg"></svg-icon>
+      <input type="tel" placeholder="National Id" />
+    </div>
+
+
+
+    <!-- Role -->
+    <div class="Group">
+      <p-select appendTo="body" [options]="" [optionLabel]="" [optionValue]="" placeholder="Select Role"
+        [style]="{ 'width': '100%' }" />
+    </div>
+
+
+
+    <!-- Years of Experience -->
+    <div class="Group">
+      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/uix-sharp--skills-training.svg"></svg-icon>
+      <input type="number" placeholder="Years of Experience" />
+    </div>
+
+
+    <!-- Certificate -->
+    <div class="Group">
+      <input type="file" />
+    </div>
+
+
+
+
+    <div class="button-group">
+      <button type="submit" class="btn_create">Create</button>
+      <button type="button" class="btn_cancel" (click)="ref.close()">Cancel</button>
+    </div>
+
+  </form>
+</section>
