@@ -1,20 +1,32 @@
+
+<div class="header_doctors">
+  <div>
+    <div class="title">
+      <h1>Doctors</h1>
+      <span class="count">{{ data().length }} Doctors</span>
+    </div>
+
+    <div class="des">
+      <p>Manage your doctors and their information.</p>
+    </div>
+  </div>
+
+  <button (click)="onOpenDilogAddDoctors()">Add Doctor +</button>
+</div>
+
+
+
 <app-search [ArrayColumns]="['name', 'email' , 'phoneNumber' , 'spesiallist']"
   (DataFilter)="data.set($event)"></app-search>
 
 
 <div class="tabel_wrapper">
-  <app-tabel [templates]="{ graduationCertificatePath: certTemplate, img: imgTemplate }"
+  <app-tabel
+    [templates]="{ graduationCertificatePath: certTemplate, img: imgTemplate, name: dataDoctorTemplate , spesiallist: spesiallistDoctorTemplate , yearsOfExperiense: ExperinesDoctorTemplate }"
     (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()">
-    <ng-template #certTemplate let-item>
-      @if (item?.graduationCertificatePath) {
-      <a [href]="item.graduationCertificatePath" target="_blank" rel="noopener noreferrer" class="cert-btn">
-        View Certificate
-      </a>
-      } @else {
-      <span>_</span>
-      }
-    </ng-template>
 
+
+    <!-- Img -->
     <ng-template #imgTemplate let-item>
       @if (item?.img) {
       <img [src]="item.img" [alt]="item.name || 'Doctor image'" class="doctor-avatar" />
@@ -22,5 +34,55 @@
       <span>_</span>
       }
     </ng-template>
+
+
+    <!-- Doctor Info -->
+    <ng-template #dataDoctorTemplate let-item>
+      @if (item?.name || item?.email) {
+      <div class="doctor-card">
+        <span class="doctor-badge">
+          {{ item?.name ? item.name.trim().charAt(0).toUpperCase() : '?' }}
+        </span>
+        <div class="doctor-info">
+          <span class="doctor-title">{{ item?.name || '_' }}</span>
+          <span class="doctor-sub">{{ item?.email || '_' }}</span>
+        </div>
+      </div>
+      } @else {
+      <span>_</span>
+      }
+    </ng-template>
+
+
+
+    <!-- spesiallistDoctorTemplate -->
+    <ng-template #spesiallistDoctorTemplate let-item>
+      <span class="doctor-spesiallist">{{ item?.spesiallist || '_' }}</span>
+    </ng-template>
+
+
+    <!-- Years of Experience -->
+    <ng-template #ExperinesDoctorTemplate let-item>
+      <span>{{ item?.yearsOfExperiense || 0 }} yrs</span>
+      <div class="progress_bar">
+        <div class="progress-fill" [style.width.%]="(item?.yearsOfExperiense || 0) * 10"></div>
+      </div>
+    </ng-template>
+
+
+
+    <!-- Certificate -->
+    <ng-template #certTemplate let-item>
+      @if (item?.graduationCertificatePath) {
+      <a [href]="item.graduationCertificatePath" target="_blank" rel="noopener noreferrer" class="cert-btn">
+        <span>View</span>
+        <span><svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }"
+            src="/Icons/ant-design--file-pdf-outlined.svg"></svg-icon></span>
+      </a>
+      } @else {
+      <span>_</span>
+      }
+    </ng-template>
+
   </app-tabel>
 </div>
