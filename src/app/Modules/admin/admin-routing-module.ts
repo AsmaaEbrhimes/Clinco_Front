@@ -1,14 +1,15 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainAdmin } from './main-admin/main-admin';
-import { CreateDoctors } from './create-doctors/create-doctors';
 import { Doctors } from './doctors/doctors';
+import { Receptionist } from './receptionist/receptionist';
 
 const routes: Routes = [
   {
     path: '', component: MainAdmin,
     children:[
-      {path:"", component:Doctors}
+      {path:"", component:Doctors},
+      {path:"receptionist", component:Receptionist}
     ]
 
   }
