@@ -1,4 +1,4 @@
-<section>
+<section class="create_doctor_dialog">
   <div class="header_dilog">
 
     <div class="title_header">
@@ -6,10 +6,10 @@
       <p>Fill in the details to create a doctor account</p>
     </div>
 
-<button (click)="ref.close()">
-    <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
-      src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
-</button>
+    <button type="button" class="dialog-close-btn" (click)="ref.close()">
+      <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
+        src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
+    </button>
 
   </div>
 
@@ -21,14 +21,27 @@
 
     <!-- Profile Image -->
     <div class="Group">
-      <input type="file" />
+      <input type="file" id="profileImage" />
+      <label for="profileImage" class="wrapper_profile">
+        <div class="upload_img">
+          <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/andrsrxn--camera.svg"></svg-icon>
+          <p>Upload</p>
+        </div>
+
+
+        <div class="link_img">
+          <h4>Profile photo</h4>
+          <p>PNG or JPG, up to 2 MB</p>
+        </div>
+      </label>
     </div>
 
     <div class="flex_group">
 
       <!-- Name -->
       <div class="Group">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/vadivam--user-round.svg"></svg-icon>
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/vadivam--user-round.svg"></svg-icon>
         <input type="text" placeholder="Name" />
       </div>
 
@@ -36,7 +49,8 @@
 
       <!-- Email -->
       <div class="Group">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/carbon--email.svg"></svg-icon>
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/carbon--email.svg"></svg-icon>
         <input type="email" placeholder="Email" />
       </div>
 
@@ -44,20 +58,23 @@
 
 
 
+ <div class="flex_group">
+   <!-- Phone Number -->
+   <div class="Group">
+     <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+       src="/Icons/akar-icons--phone.svg"></svg-icon>
+     <input type="tel" placeholder="Phone Number" />
+   </div>
 
-    <!-- Phone Number -->
-    <div class="Group">
-      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--phone.svg"></svg-icon>
-      <input type="tel" placeholder="Phone Number" />
-    </div>
 
 
-
-    <!-- National Id -->
-    <div class="Group">
-      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/andrsrxn--user-card.svg"></svg-icon>
-      <input type="tel" placeholder="National Id" />
-    </div>
+   <!-- National Id -->
+   <div class="Group">
+     <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+       src="/Icons/andrsrxn--user-card.svg"></svg-icon>
+     <input type="tel" placeholder="National Id" />
+   </div>
+ </div>
 
 
 
@@ -71,7 +88,8 @@
 
     <!-- Years of Experience -->
     <div class="Group">
-      <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/uix-sharp--skills-training.svg"></svg-icon>
+      <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+        src="/Icons/uix-sharp--skills-training.svg"></svg-icon>
       <input type="number" placeholder="Years of Experience" />
     </div>
 
@@ -79,6 +97,16 @@
     <!-- Certificate -->
     <div class="Group">
       <input type="file" />
+      <label for="certificate" class="wrapper_certificate">
+        <div class="upload_certificate">
+          <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/akar-icons--cloud-upload.svg"></svg-icon>
+        </div>
+        <div>
+          <h4>Graduation certificate</h4>
+          <p>Drop file here or browse (PDF, JPG, PNG)</p>
+        </div>
+
+      </label>
     </div>
 
 
