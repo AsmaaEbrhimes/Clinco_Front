@@ -34,6 +34,13 @@
         </div>
         }
       </label>
+
+
+        @if (getControlName('Img')?.touched && getControlName('Img')?.invalid) {
+          <div class="wrapper-error custom_error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
     </div>
 
     <div class="flex_group">
@@ -43,6 +50,11 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/vadivam--user-round.svg"></svg-icon>
         <input formControlName="Name" type="text" placeholder="Name" />
+          @if (getControlName('Name')?.touched && getControlName('Name')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -52,6 +64,16 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/carbon--email.svg"></svg-icon>
         <input formControlName="Email" type="email" placeholder="Email" />
+         @if (getControlName('Email')?.touched && getControlName('Email')?.invalid) {
+        <div class="wrapper-error">
+          @if (getControlName('Email')?.hasError('required')) {
+          <small class="error">*This Field Is Required</small>
+          }
+          @if (getControlName('Email')?.hasError('Email')) {
+          <small class="error">*Please enter a valid email address</small>
+          }
+        </div>
+        }
       </div>
 
     </div>
@@ -64,6 +86,11 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/akar-icons--phone.svg"></svg-icon>
         <input formControlName="PhoneNumber" type="tel" placeholder="Phone Number" />
+          @if (getControlName('PhoneNumber')?.touched && getControlName('PhoneNumber')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -73,6 +100,11 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/andrsrxn--user-card.svg"></svg-icon>
         <input formControlName="NationalIdNumber" type="tel" placeholder="National Id" />
+           @if (getControlName('NationalIdNumber')?.touched && getControlName('NationalIdNumber')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
     </div>
 
@@ -83,6 +115,11 @@
       <div class="Group">
         <p-select formControlName="Role" appendTo="body" [options]="roles()" placeholder="Select Role"
           [style]="{ 'width': '100%' }" />
+              @if (getControlName('Role')?.touched && getControlName('Role')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -90,6 +127,11 @@
       <div class="Group">
         <p-select formControlName="Gender" appendTo="body" [options]="gender()" [optionLabel]="'name'"
           [optionValue]="'id'" placeholder="Select Gender" [style]="{ 'width': '100%' }" />
+              @if (getControlName('Gender')?.touched && getControlName('Gender')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -102,6 +144,11 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/streamline-ultimate--medical-specialty-pregnancy.svg"></svg-icon>
         <input formControlName="Spesiallist" type="text" placeholder="Specialization" />
+          @if (getControlName('Spesiallist')?.touched && getControlName('Spesiallist')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -110,6 +157,11 @@
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/arcticons--password.svg"></svg-icon>
         <input formControlName="Password" type="password" placeholder="Password" />
+            @if (getControlName('Password')?.touched && getControlName('Password')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
       </div>
 
 
@@ -122,6 +174,11 @@
       <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
         src="/Icons/uix-sharp--skills-training.svg"></svg-icon>
       <input formControlName="YearsOfExperiense" type="number" placeholder="Years of Experience" />
+          @if (getControlName('YearsOfExperiense')?.touched && getControlName('YearsOfExperiense')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
     </div>
 
 
@@ -137,8 +194,12 @@
           <h4>Graduation certificate</h4>
           <p>{{ Form().get('GraduationCertificate')?.value?.name || 'No file chosen' }}</p>
         </div>
-
       </label>
+        @if (getControlName('GraduationCertificate')?.touched && getControlName('GraduationCertificate')?.invalid) {
+          <div class="wrapper-error">
+            <small class="error">*This Fild Is Reqiured</small>
+          </div>
+          }
     </div>
 
 

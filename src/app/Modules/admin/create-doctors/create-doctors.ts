@@ -51,7 +51,7 @@ export class CreateDoctors implements OnInit {
       this.FB.group({
         Name: ['', Validators.required],
         Gender: ['', Validators.required],
-        Email: [''],
+        Email: ['', [Validators.required, Validators.email]],
         Password: ['', Validators.required],
         PhoneNumber: ['', Validators.required],
         GraduationCertificate: ['', Validators.required],
@@ -95,5 +95,10 @@ export class CreateDoctors implements OnInit {
         this.Form().reset();
       }
     });
+  }
+
+
+   getControlName(controlName: string) {
+    return this.Form().get(controlName);
   }
 }

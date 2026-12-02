@@ -239,6 +239,11 @@ input[type='file'] {
   }
 }
 
+.custom_error{
+  text-align: center;
+  margin:auto
+}
+
 .wrapper_certificate {
   display: flex;
   align-items: center;
@@ -263,4 +268,12 @@ input[type='file'] {
     justify-content: center;
     transition: 0.25s;
        }
+}
+
+
+
+@media (max-width: 767px) {
+  .flex_group {
+    flex-direction: column;
+  }
 }
