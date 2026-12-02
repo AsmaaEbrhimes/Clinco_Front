@@ -17,22 +17,22 @@
 
 
   <!-- Form -->
-  <form>
+  <form [formGroup]="Form()" (ngSubmit)="onSubmit()">
 
     <!-- Profile Image -->
     <div class="Group">
-      <input type="file" id="profileImage" />
+      <input (change)="onProfileImageChange($event)" type="file" id="profileImage" />
       <label for="profileImage" class="wrapper_profile">
         <div class="upload_img">
           <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/andrsrxn--camera.svg"></svg-icon>
           <p>Upload</p>
         </div>
 
-
+        @if(Form().get('Img')?.value){
         <div class="link_img">
-          <h4>Profile photo</h4>
-          <p>PNG or JPG, up to 2 MB</p>
+          <p>{{Form().get('Img')?.value?.name}}</p>
         </div>
+        }
       </label>
     </div>
 
@@ -42,7 +42,7 @@
       <div class="Group">
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/vadivam--user-round.svg"></svg-icon>
-        <input type="text" placeholder="Name" />
+        <input formControlName="Name" type="text" placeholder="Name" />
       </div>
 
 
@@ -51,59 +51,91 @@
       <div class="Group">
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/carbon--email.svg"></svg-icon>
-        <input type="email" placeholder="Email" />
+        <input formControlName="Email" type="email" placeholder="Email" />
       </div>
 
     </div>
 
 
 
- <div class="flex_group">
-   <!-- Phone Number -->
-   <div class="Group">
-     <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
-       src="/Icons/akar-icons--phone.svg"></svg-icon>
-     <input type="tel" placeholder="Phone Number" />
-   </div>
+    <div class="flex_group">
+      <!-- Phone Number -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/akar-icons--phone.svg"></svg-icon>
+        <input formControlName="PhoneNumber" type="tel" placeholder="Phone Number" />
+      </div>
 
 
 
-   <!-- National Id -->
-   <div class="Group">
-     <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
-       src="/Icons/andrsrxn--user-card.svg"></svg-icon>
-     <input type="tel" placeholder="National Id" />
-   </div>
- </div>
-
-
-
-    <!-- Role -->
-    <div class="Group">
-      <p-select appendTo="body" [options]="" [optionLabel]="" [optionValue]="" placeholder="Select Role"
-        [style]="{ 'width': '100%' }" />
+      <!-- National Id -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/andrsrxn--user-card.svg"></svg-icon>
+        <input formControlName="NationalIdNumber" type="tel" placeholder="National Id" />
+      </div>
     </div>
 
+
+
+    <div class="flex_group">
+      <!-- Role -->
+      <div class="Group">
+        <p-select formControlName="Role" appendTo="body" [options]="roles()" placeholder="Select Role"
+          [style]="{ 'width': '100%' }" />
+      </div>
+
+
+      <!-- Gender -->
+      <div class="Group">
+        <p-select formControlName="Gender" appendTo="body" [options]="gender()" [optionLabel]="'name'"
+          [optionValue]="'id'" placeholder="Select Gender" [style]="{ 'width': '100%' }" />
+      </div>
+
+
+
+    </div>
+
+    <div class="flex_group">
+      <!-- Specialization -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/streamline-ultimate--medical-specialty-pregnancy.svg"></svg-icon>
+        <input formControlName="Spesiallist" type="text" placeholder="Specialization" />
+      </div>
+
+
+      <!-- Password -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/arcticons--password.svg"></svg-icon>
+        <input formControlName="Password" type="password" placeholder="Password" />
+      </div>
+
+
+
+    </div>
 
 
     <!-- Years of Experience -->
     <div class="Group">
       <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
         src="/Icons/uix-sharp--skills-training.svg"></svg-icon>
-      <input type="number" placeholder="Years of Experience" />
+      <input formControlName="YearsOfExperiense" type="number" placeholder="Years of Experience" />
     </div>
 
 
     <!-- Certificate -->
     <div class="Group">
-      <input type="file" />
+      <input (change)="onProfileCertitficate($event)" id="certificate" type="file" accept=".pdf,application/pdf" />
       <label for="certificate" class="wrapper_certificate">
         <div class="upload_certificate">
-          <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }" src="/Icons/akar-icons--cloud-upload.svg"></svg-icon>
+          <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
+            src="/Icons/akar-icons--cloud-upload.svg"></svg-icon>
         </div>
         <div>
           <h4>Graduation certificate</h4>
-          <p>Drop file here or browse (PDF, JPG, PNG)</p>
+          <p>{{ Form().get('GraduationCertificate')?.value?.name || 'No file chosen' }}</p>
         </div>
 
       </label>
