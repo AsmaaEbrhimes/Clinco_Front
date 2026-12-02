@@ -257,3 +257,16 @@ button {
   overflow: hidden;
   margin-top: 4px;
 }
+
+
+
+@media (max-width: 767px) {
+  .header_doctors {
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    .title{
+      justify-content: space-between;
+    }
+  }
+}
