@@ -10,10 +10,11 @@ import { AngularSvgIconModule } from 'angular-svg-icon';
 import { DialogService } from 'primeng/dynamicdialog';
 import { SelectModule } from 'primeng/select';
 import { Receptionist } from './receptionist/receptionist';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist],
-  imports: [CommonModule, AdminRoutingModule, SharedModule, AngularSvgIconModule, SelectModule],
+  imports: [CommonModule, AdminRoutingModule, SharedModule, AngularSvgIconModule, SelectModule , ReactiveFormsModule],
   providers: [DialogService],
 })
 export class AdminModule {}
