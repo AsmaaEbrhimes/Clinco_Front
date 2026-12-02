@@ -1,1 +1,1 @@
-<app-tabel [data]="[]"></app-tabel>
+<app-tabel  (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()"></app-tabel>
