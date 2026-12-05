@@ -11,39 +11,60 @@ import { DialogService } from 'primeng/dynamicdialog';
 })
 export class Receptionist implements OnInit {
   ngOnInit(): void {
-      this.getAllReceptionist();
-    }
+    this.getAllReceptionist();
+  }
 
-    constructor(
-      private Data:Data,
-      private Core: Core,
-      private dialogService: DialogService,
-    ) {}
+  constructor(
+    private Data: Data,
+    private Core: Core,
+    private dialogService: DialogService,
+  ) {}
 
-    data = signal<any>([]);
-    pageNumber = signal<number>(1);
+  data = signal<any>([]);
+  pageNumber = signal<number>(1);
 
-    getAllReceptionist() {
-      let params = {
-        pageNumber: this.pageNumber(),
-      };
+  getAllReceptionist() {
+    let params = {
+      pageNumber: this.pageNumber(),
+    };
 
-      this.Data.get('Admin/GetAllRecptiont', params).subscribe((res: any) => {
-        this.data.set(res?.items);
-        this.Core.originalDataStore.set(res?.items);
-        this.bodyTabel();
-      });
-    }
+    this.Data.get('Admin/GetAllRecptiont', params).subscribe((res: any) => {
+      this.data.set(res?.items);
+      this.Core.originalDataStore.set(res?.items);
+      this.bodyTabel();
+    });
+  }
 
-    bodyTabel() {
-      return [
-        { key: 'Doctor', value: 'name', type: 'template' },
+  bodyTabel() {
+    return [
+      { key: 'Receptionist', value: 'name', type: 'template' },
+      { key: 'Age', value: 'age', type: 'template' },
+      { key: 'Email', value: 'email' },
+      { key: 'Phone', value: 'phoneNumber', type: 'template' },
+      { key: 'National ID', value: 'nationalIdNumber', type: 'template' },
+    ];
+  }
 
-      ];
-    }
+  onPageChanges(event: any) {
+    this.pageNumber.set(event);
+    this.getAllReceptionist();
+  }
 
-    onPageChanges(event: any) {
-      this.pageNumber.set(event);
-      this.getAllReceptionist();
-    }
+  shownIds = signal(new Set<string | number>());
+
+  isShown(key: string | number) {
+    return this.shownIds().has(key);
+  }
+
+  toggleId(key: string | number) {
+    this.shownIds.update((s) => {
+      const next = new Set(s);
+      next.has(key) ? next.delete(key) : next.add(key);
+      return next;
+    });
+  }
+
+  maskId(val: string) {
+    return val.length > 6 ? `${val.slice(0, 3)} •••• •••• ${val.slice(-3)}` : '••••';
+  }
 }

@@ -1,1 +1,55 @@
-<app-tabel  (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()"></app-tabel>
+<app-tabel (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()"
+  [templates]="{name: nameReceptionistTemplate  , age:ageReceptionistTemplate , phoneNumber:phonereReceptionistTemplate , nationalIdNumber: nationalIdReceptionistTemplate}">
+  <ng-template #nameReceptionistTemplate let-item>
+    @if (item?.name || item?.email) {
+    <div class="doctor-card">
+      <span class="doctor-badge">
+        {{ item?.name ? item.name.trim().charAt(0).toUpperCase() : '?' }}
+      </span>
+      <div class="doctor-info">
+        <span class="doctor-title">{{ item?.name || '_' }}</span>
+        <span class="doctor-sub">ID #{{ item?.id || '_' }}</span>
+      </div>
+    </div>
+    } @else {
+    <span>_</span>
+    }
+  </ng-template>
+
+
+  <ng-template #ageReceptionistTemplate let-item>
+    <span class="age">{{ item?.age || '_' }} yrs</span>
+
+  </ng-template>
+
+
+  <ng-template #phonereReceptionistTemplate let-item>
+    <div class="phone">
+      <span class="phone-icon">
+        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--phone.svg"></svg-icon></span>
+        <span>{{ item?.phoneNumber || '_' }}</span>
+
+    </div>
+  </ng-template>
+
+
+
+<ng-template #nationalIdReceptionistTemplate let-item>
+  @if (item?.nationalIdNumber; as id) {
+    @let show = isShown(item?.id ?? id);
+    <div class="nid-box">
+      <span>{{ show ? id : maskId(id.toString()) }}</span>
+      <button type="button" (click)="toggleId(item?.id ?? id)">
+        @if (show) {
+          <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--eye-slashed.svg"></svg-icon>
+        } @else {
+          <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--eye.svg"></svg-icon>
+        }
+      </button>
+    </div>
+  } @else {
+    <span>_</span>
+  }
+</ng-template>
+
+</app-tabel>
