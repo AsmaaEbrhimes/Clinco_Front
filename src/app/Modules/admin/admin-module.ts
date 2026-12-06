@@ -12,10 +12,18 @@ import { SelectModule } from 'primeng/select';
 import { Receptionist } from './receptionist/receptionist';
 import { ReactiveFormsModule } from '@angular/forms';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
+import { AddResptiont } from './add-resptiont/add-resptiont';
 
 @NgModule({
-  declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist],
-  imports: [CommonModule, AdminRoutingModule, SharedModule, AngularSvgIconModule, SelectModule , ReactiveFormsModule],
+  declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist, AddResptiont],
+  imports: [
+    CommonModule,
+    AdminRoutingModule,
+    SharedModule,
+    AngularSvgIconModule,
+    SelectModule,
+    ReactiveFormsModule,
+  ],
   providers: [DialogService],
 })
 export class AdminModule {}
