@@ -1,7 +1,8 @@
+import { panel } from '../../../shared/servies/panel.service';
 import { Component, OnInit, signal } from '@angular/core';
 import { Data } from '../../../core/Servies/data';
 import { Core } from '../../../core/Servies/core';
-import { DialogService } from 'primeng/dynamicdialog';
+import { AddResptiont } from '../add-resptiont/add-resptiont';
 
 @Component({
   selector: 'app-receptionist',
@@ -17,7 +18,7 @@ export class Receptionist implements OnInit {
   constructor(
     private Data: Data,
     private Core: Core,
-    private dialogService: DialogService,
+    private panel: panel,
   ) {}
 
   data = signal<any>([]);
@@ -70,5 +71,9 @@ export class Receptionist implements OnInit {
   maskId(val: string | number) {
     const str = String(val);
     return str.length > 6 ? `${str.slice(0, 3)} •••• •••• ${str.slice(-3)}` : '••••';
+  }
+
+  OpenDilogResptiont() {
+    this.panel.openDialog(AddResptiont, this.getAllReceptionist);
   }
 }
