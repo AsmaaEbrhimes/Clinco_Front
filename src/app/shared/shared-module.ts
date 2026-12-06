@@ -15,6 +15,7 @@ import { Sidenav } from './sidenav/sidenav';
 import { Header } from './header/header';
 import { Dashboard } from './dashboard/dashboard';
 import { RouterModule } from '@angular/router';
+import { DialogService } from 'primeng/dynamicdialog';
 
 @NgModule({
   declarations: [
@@ -51,6 +52,6 @@ import { RouterModule } from '@angular/router';
     Header,
     Dashboard
   ],
-  providers: [DatePipe],
+  providers: [DatePipe , DialogService],
 })
 export class SharedModule {}
