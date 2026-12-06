@@ -22,6 +22,7 @@ export class Receptionist implements OnInit {
 
   data = signal<any>([]);
   pageNumber = signal<number>(1);
+  shownIds = signal(new Set<string | number>());
 
   getAllReceptionist() {
     let params = {
@@ -50,21 +51,24 @@ export class Receptionist implements OnInit {
     this.getAllReceptionist();
   }
 
-  shownIds = signal(new Set<string | number>());
-
   isShown(key: string | number) {
     return this.shownIds().has(key);
   }
 
   toggleId(key: string | number) {
-    this.shownIds.update((s) => {
-      const next = new Set(s);
-      next.has(key) ? next.delete(key) : next.add(key);
+    this.shownIds.update((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) {
+        next.delete(key);
+      } else {
+        next.add(key);
+      }
       return next;
     });
   }
 
-  maskId(val: string) {
-    return val.length > 6 ? `${val.slice(0, 3)} •••• •••• ${val.slice(-3)}` : '••••';
+  maskId(val: string | number) {
+    const str = String(val);
+    return str.length > 6 ? `${str.slice(0, 3)} •••• •••• ${str.slice(-3)}` : '••••';
   }
 }

@@ -179,8 +179,8 @@ button {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  object-fit: cover;
   border: 2px solid rgba(139, 92, 246, 0.35);
+  object-fit: contain;
 }
 
 .tabel_wrapper {

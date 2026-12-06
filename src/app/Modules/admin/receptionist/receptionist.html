@@ -1,5 +1,30 @@
+
+<div class="header">
+  <div>
+    <div class="title">
+      <h1>Receptionists</h1>
+      <span class="count">{{ data().length }} Receptionists</span>
+    </div>
+
+    <div class="des">
+      <p>Manage your receptionists and their information.</p>
+    </div>
+  </div>
+
+  <button>Add Receptionist +</button>
+</div>
+
+
+
+<app-search [ArrayColumns]="['name', 'email' , 'phoneNumber' ]"
+  (DataFilter)="data.set($event)"></app-search>
+
+<div class="tabel_wrapper">
+
 <app-tabel (pageChange)="onPageChanges($event)" [data]="data()" [bodytabel]="bodyTabel()"
   [templates]="{name: nameReceptionistTemplate  , age:ageReceptionistTemplate , phoneNumber:phonereReceptionistTemplate , nationalIdNumber: nationalIdReceptionistTemplate}">
+
+  <!-- Name Template -->
   <ng-template #nameReceptionistTemplate let-item>
     @if (item?.name || item?.email) {
     <div class="doctor-card">
@@ -17,39 +42,39 @@
   </ng-template>
 
 
+  <!-- Age Template -->
   <ng-template #ageReceptionistTemplate let-item>
     <span class="age">{{ item?.age || '_' }} yrs</span>
 
   </ng-template>
 
 
+  <!-- Phone Template -->
   <ng-template #phonereReceptionistTemplate let-item>
     <div class="phone">
       <span class="phone-icon">
         <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--phone.svg"></svg-icon></span>
-        <span>{{ item?.phoneNumber || '_' }}</span>
+      <span>{{ item?.phoneNumber || '_' }}</span>
 
     </div>
   </ng-template>
 
 
-
-<ng-template #nationalIdReceptionistTemplate let-item>
-  @if (item?.nationalIdNumber; as id) {
-    @let show = isShown(item?.id ?? id);
+  <!-- National ID Template -->
+  <ng-template #nationalIdReceptionistTemplate let-item>
+    @if (item?.nationalIdNumber; as id) {
+    @let key = item?.id ?? id;
+    @let show = isShown(key);
     <div class="nid-box">
-      <span>{{ show ? id : maskId(id.toString()) }}</span>
-      <button type="button" (click)="toggleId(item?.id ?? id)">
-        @if (show) {
-          <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--eye-slashed.svg"></svg-icon>
-        } @else {
-          <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--eye.svg"></svg-icon>
-        }
+      <span>{{ show ? id : maskId(id) }}</span>
+      <button type="button" (click)="toggleId(key)">
+        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          [src]="show ? '/Icons/akar-icons--eye-slashed.svg' : '/Icons/akar-icons--eye.svg'"></svg-icon>
       </button>
     </div>
-  } @else {
+    } @else {
     <span>_</span>
-  }
-</ng-template>
-
+    }
+  </ng-template>
 </app-tabel>
+</div>
