@@ -2,7 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DynamicDialogConfig, DynamicDialogRef } from 'primeng/dynamicdialog';
 import { Data } from '../../../core/Servies/data';
-import { panel } from '../../servies/panel.service';
+import { panel } from '../../../shared/servies/panel.service';
 
 @Component({
   selector: 'app-create-doctors',
