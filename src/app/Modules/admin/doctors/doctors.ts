@@ -3,6 +3,7 @@ import { Core } from '../../../core/Servies/core';
 import { Data } from './../../../core/Servies/data';
 import { Component, OnInit, signal } from '@angular/core';
 import { CreateDoctors } from '../create-doctors/create-doctors';
+import { panel } from '../../../shared/servies/panel.service';
 
 @Component({
   selector: 'app-doctors',
@@ -19,6 +20,7 @@ export class Doctors implements OnInit {
     private Data: Data,
     private Core: Core,
     private dialogService: DialogService,
+    private Panel: panel,
   ) {}
 
   data = signal<any>([]);
@@ -54,28 +56,6 @@ export class Doctors implements OnInit {
   }
 
   onOpenDilogAddDoctors() {
-    const ref: any = this.dialogService.open(CreateDoctors, {
-      width: '90%',
-      style: {
-        'max-width': '500px',
-        width: '100%',
-        'max-height': '100vh',
-      },
-      data: this.data(),
-      modal: true,
-      showHeader: false,
-      baseZIndex: 99999999,
-      contentStyle: {
-        padding: '0',
-        'overflow-y': 'auto',
-        height: 'auto',
-      },
-    });
-
-    ref.onClose.subscribe((message: any) => {
-      if (message === 'success') {
-        this.getAllDoctors();
-      }
-    });
+    this.Panel.openDialog(CreateDoctors, this.getAllDoctors);
   }
 }
