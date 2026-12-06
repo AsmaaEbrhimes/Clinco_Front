@@ -267,6 +267,7 @@ button {
     gap: 10px;
     .title{
       justify-content: space-between;
+            flex-wrap: wrap;
     }
   }
 }
