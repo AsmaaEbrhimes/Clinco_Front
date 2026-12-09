@@ -13,9 +13,10 @@ import { Receptionist } from './receptionist/receptionist';
 import { ReactiveFormsModule } from '@angular/forms';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { AddResptiont } from './add-resptiont/add-resptiont';
+import { Feedback } from './feedback/feedback';
 
 @NgModule({
-  declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist, AddResptiont],
+  declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist, AddResptiont, Feedback],
   imports: [
     CommonModule,
     AdminRoutingModule,

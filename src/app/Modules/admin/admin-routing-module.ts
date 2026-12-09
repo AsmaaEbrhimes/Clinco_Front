@@ -3,13 +3,15 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainAdmin } from './main-admin/main-admin';
 import { Doctors } from './doctors/doctors';
 import { Receptionist } from './receptionist/receptionist';
+import { Feedback } from './feedback/feedback';
 
 const routes: Routes = [
   {
     path: '', component: MainAdmin,
     children:[
       {path:"", component:Doctors},
-      {path:"receptionist", component:Receptionist}
+      {path:"receptionist", component:Receptionist},
+      {path:"feedback", component:Feedback}
     ]
 
   }
