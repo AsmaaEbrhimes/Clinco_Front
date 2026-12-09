@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { PaginatorModule } from 'primeng/paginator';
 import { AdminRoutingModule } from './admin-routing-module';
 import { MainAdmin } from './main-admin/main-admin';
 import { SharedModule } from '../../shared/shared-module';
@@ -24,6 +24,7 @@ import { Feedback } from './feedback/feedback';
     AngularSvgIconModule,
     SelectModule,
     ReactiveFormsModule,
+    PaginatorModule
   ],
   providers: [DialogService],
 })
