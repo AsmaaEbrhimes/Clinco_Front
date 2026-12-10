@@ -19,7 +19,6 @@ export class Doctors implements OnInit {
   constructor(
     private Data: Data,
     private Core: Core,
-    private dialogService: DialogService,
     private Panel: panel,
   ) {}
 
