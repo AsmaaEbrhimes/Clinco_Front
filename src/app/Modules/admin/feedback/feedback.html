@@ -1,226 +1,63 @@
 <section>
 
 
-<div class="header">
-  <div>
-    <div class="title">
-      <h1>Feedback</h1>
-      <span class="count">6 Feedback</span>
-    </div>
+  <div class="header">
+    <div>
+      <div class="title">
+        <h1>Feedback</h1>
+        <span class="count">6 Feedback</span>
+      </div>
 
-    <div class="des">
-      <p>See what patients say about your clinic and doctors.</p>
+      <div class="des">
+        <p>See what patients say about your clinic and doctors.</p>
+      </div>
     </div>
+    <p-paginator (onPageChange)="onPageChange($event)" [first]="first" [rows]="rows" [totalRecords]="totalRecords" />
+
   </div>
-              <p-paginator [rows]="5" [totalRecords]="120" />
-
-</div>
 
 
 
-  <app-search [ArrayColumns]="['name', 'email' , 'phoneNumber' , 'spesiallist']"></app-search>
+  <app-search [ArrayColumns]="['name', 'email' , 'phoneNumber' , 'spesiallist']"
+    (DataFilter)="data.set($event)"></app-search>
 
+
+  @if(data()?.length > 0){
   <div class="wrapper_all_feedback">
 
     <!-- Cards -->
+    @for(item of data() ; track item?.id){
     <div class="card">
       <div class="info_feedback">
-        <div class="img_doctor">k</div>
+        <div class="img_doctor">
+          <img [src]="item?.img_doctor" />
+        </div>
         <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
+          <p class="name_doctor">{{item?.name_doctor}}</p>
+          <p class="patient_id">feedback ID #{{item?.id}}</p>
         </div>
       </div>
 
 
       <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
+        <svg-icon *ngFor="let star of getStars(item?.rating)" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/akar-icons--star.svg" class="active-star">
+        </svg-icon>
       </div>
 
       <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
+        <p>{{item?.reviewMessage}}</p>
       </div>
 
 
       <div class="action_feedback">
-        <button>Delete</button>
+        <button (click)="onDeleteReview(item?.id)">Delete</button>
       </div>
 
 
     </div>
-
-
-
-
-     <div class="card">
-      <div class="info_feedback">
-        <div class="img_doctor">k</div>
-        <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
-        </div>
-      </div>
-
-
-      <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-      </div>
-
-      <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
-      </div>
-
-
-      <div class="action_feedback">
-        <button>Delete</button>
-      </div>
-
-
-    </div>
-
-
-
-
-     <div class="card">
-      <div class="info_feedback">
-        <div class="img_doctor">k</div>
-        <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
-        </div>
-      </div>
-
-
-      <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-
-      </div>
-
-      <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
-      </div>
-
-
-      <div class="action_feedback">
-        <button>Delete</button>
-      </div>
-
-
-    </div>
-
-
-
-     <div class="card">
-      <div class="info_feedback">
-        <div class="img_doctor">k</div>
-        <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
-        </div>
-      </div>
-
-
-      <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-      </div>
-
-      <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
-      </div>
-
-
-      <div class="action_feedback">
-        <button>Delete</button>
-      </div>
-
-
-    </div>
-
-
-
-     <div class="card">
-      <div class="info_feedback">
-        <div class="img_doctor">k</div>
-        <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
-        </div>
-      </div>
-
-
-      <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-
-      </div>
-
-      <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
-      </div>
-
-
-      <div class="action_feedback">
-        <button>Delete</button>
-      </div>
-
-
-    </div>
-
-
-
-     <div class="card">
-      <div class="info_feedback">
-        <div class="img_doctor">k</div>
-        <div class="info_account">
-          <p class="name_doctor">Asmaa</p>
-          <p class="patient_id">Patient ID #3</p>
-        </div>
-      </div>
-
-
-      <div class="star_feedback">
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-        <svg-icon [svgStyle]="{ 'width.px': 15, 'height.px': 15 }" src="/Icons/akar-icons--star.svg"></svg-icon>
-      </div>
-
-      <div class="des_feedback">
-        <p>The doctor explained everything clearly and the waiting time was very short. The reception team was kind and
-          well organized.</p>
-      </div>
-
-
-      <div class="action_feedback">
-        <button>Delete</button>
-      </div>
-
-
-    </div>
-
-
-
-
-
+    }
   </div>
+  }@else {<app-no-data></app-no-data>}
 
 </section>

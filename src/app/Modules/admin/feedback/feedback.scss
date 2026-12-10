@@ -46,6 +46,11 @@
   justify-content: center;
   text-transform: uppercase;
   flex-shrink: 0;
+  img{
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+  }
 }
 
 .info_account p {
@@ -129,7 +134,7 @@
 }
 
 ::ng-deep .p-paginator-page.p-paginator-page-selected {
-  color: white;
-  background: linear-gradient(135deg, #d946ef, #6366f1);
-  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.25);
+  color: white !important;
+  background: linear-gradient(135deg, #d946ef, #6366f1) !important;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.25) !important;
 }
