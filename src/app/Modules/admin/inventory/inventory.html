@@ -1,1 +1,27 @@
-<p>inventory works!</p>
+
+<div class="header">
+  <div>
+    <div class="title">
+      <h1>Inventory</h1>
+      <span class="count">7 Inventory</span>
+    </div>
+
+    <div class="des">
+      <p>Track clinic supplies, stock levels, and item details.</p>
+    </div>
+  </div>
+
+  <button>Add inventory +</button>
+</div>
+
+
+
+
+<app-search [ArrayColumns]="['name', 'email' , 'phoneNumber']"></app-search>
+
+
+<div class="tabel_wrapper">
+<app-tabel [data]="data()" [bodytabel]="bodyTabel()">
+
+</app-tabel>
+</div>
