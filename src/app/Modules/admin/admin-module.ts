@@ -14,9 +14,18 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { AddResptiont } from './add-resptiont/add-resptiont';
 import { Feedback } from './feedback/feedback';
+import { Inventory } from './inventory/inventory';
 
 @NgModule({
-  declarations: [MainAdmin, CreateDoctors, Doctors, Receptionist, AddResptiont, Feedback],
+  declarations: [
+    MainAdmin,
+    CreateDoctors,
+    Doctors,
+    Receptionist,
+    AddResptiont,
+    Feedback,
+    Inventory,
+  ],
   imports: [
     CommonModule,
     AdminRoutingModule,
@@ -24,7 +33,7 @@ import { Feedback } from './feedback/feedback';
     AngularSvgIconModule,
     SelectModule,
     ReactiveFormsModule,
-    PaginatorModule
+    PaginatorModule,
   ],
   providers: [DialogService],
 })

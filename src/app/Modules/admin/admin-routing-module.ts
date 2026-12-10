@@ -4,6 +4,7 @@ import { MainAdmin } from './main-admin/main-admin';
 import { Doctors } from './doctors/doctors';
 import { Receptionist } from './receptionist/receptionist';
 import { Feedback } from './feedback/feedback';
+import { Inventory } from './inventory/inventory';
 
 const routes: Routes = [
   {
@@ -11,7 +12,8 @@ const routes: Routes = [
     children:[
       {path:"", component:Doctors},
       {path:"receptionist", component:Receptionist},
-      {path:"feedback", component:Feedback}
+      {path:"feedback", component:Feedback},
+      {path:"inventory", component:Inventory},
     ]
 
   }
