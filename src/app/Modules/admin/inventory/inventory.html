@@ -1,4 +1,3 @@
-
 <div class="header">
   <div>
     <div class="title">
@@ -21,7 +20,52 @@
 
 
 <div class="tabel_wrapper">
-<app-tabel [data]="data()" [bodytabel]="bodyTabel()">
+  <app-tabel [data]="data()" [bodytabel]="bodyTabel()" (pageChange)="onPageChanges($event)"
+    [templates]="{status:status_templete , quantity:quntity_templete , createdAt:createdAt , expiryDate:expiryDate}">
 
-</app-tabel>
+
+    <!-- Status -->
+    <ng-template #status_templete let-item>
+      <span class="status-badge" [class]="item?.status">{{item?.status}}</span>
+    </ng-template>
+
+
+    <!-- quantity -->
+    <ng-template #quntity_templete let-item>
+      <span>{{item?.quantity}}</span>
+      <div class="progress_bar">
+        <div class="progress-fill" [style.width.%]="item?.quantity || 0"></div>
+      </div>
+    </ng-template>
+
+
+    <!-- CreatedAt -->
+    <ng-template #createdAt let-item>
+      <div class="date-cell">
+        <span class="date-main">{{ item?.createdAt | date: 'dd MMM yyyy' }}</span>
+        <span class="date-sub">{{ item?.createdAt | date: 'hh:mm a' }}</span>
+      </div>
+    </ng-template>
+
+    <!-- ExpiryDate -->
+    <ng-template #expiryDate let-item>
+      <div class="date-cell">
+        <span class="date-main">{{ item?.expiryDate | date: 'dd MMM yyyy' }}</span>
+
+       @if (isExpiringSoon(item?.expiryDate)) {
+      <span class="expiring-soon">Expiring soon</span>
+    } @else {
+      <span class="date-sub">{{ item?.expiryDate | date: 'hh:mm a' }}</span>
+    }
+
+      </div>
+    </ng-template>
+
+
+
+
+
+
+
+  </app-tabel>
 </div>

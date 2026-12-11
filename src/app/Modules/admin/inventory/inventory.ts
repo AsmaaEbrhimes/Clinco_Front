@@ -13,15 +13,14 @@ export class Inventory implements OnInit {
   //=========================Implemantion===============================//
 
   ngOnInit(): void {
-    this.getAllInventory()
+    this.getAllInventory();
   }
 
   constructor(
-    private Data:Data,
-    private Core:Core,
+    private Data: Data,
+    private Core: Core,
     private Panel: panel,
   ) {}
-
 
   //=========================Varibels===============================//
   data = signal<any>([]);
@@ -43,12 +42,24 @@ export class Inventory implements OnInit {
 
   bodyTabel() {
     return [
-      { key: 'Doctor', value: 'name', type: 'template' },
+      { key: 'Inventory', value: 'name' },
+      { key: 'Quantity', value: 'quantity', type: 'template' },
+      { key: 'Status', value: 'status', type: 'template' },
+      { key: 'CreatedAt', value: 'createdAt', type: 'template' },
+      { key: 'ExpiryDate', value: 'expiryDate', type: 'template' },
     ];
   }
 
   onPageChanges(event: any) {
     this.pageNumber.set(event);
     this.getAllInventory();
+  }
+
+  isExpiringSoon(expiryDate?: string): boolean {
+    if (!expiryDate) return false;
+    const now = new Date().getTime();
+    const expiry = new Date(expiryDate).getTime();
+    const diffDays = (expiry - now) / (1000 * 60 * 60 * 24);
+    return diffDays > 0 && diffDays <= 30;
   }
 }
