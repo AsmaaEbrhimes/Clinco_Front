@@ -55,6 +55,6 @@ export class Doctors implements OnInit {
   }
 
   onOpenDilogAddDoctors() {
-    this.Panel.openDialog(CreateDoctors, this.getAllDoctors);
+    this.Panel.openDialog(CreateDoctors, ()=> this.getAllDoctors());
   }
 }

@@ -74,6 +74,6 @@ export class Receptionist implements OnInit {
   }
 
   OpenDilogResptiont() {
-    this.panel.openDialog(AddResptiont, this.getAllReceptionist);
+    this.panel.openDialog(AddResptiont, () =>  this.getAllReceptionist());
   }
 }
