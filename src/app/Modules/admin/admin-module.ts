@@ -15,6 +15,7 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { AddResptiont } from './add-resptiont/add-resptiont';
 import { Feedback } from './feedback/feedback';
 import { Inventory } from './inventory/inventory';
+import { CreateInventory } from './create-inventory/create-inventory';
 
 @NgModule({
   declarations: [
@@ -25,6 +26,7 @@ import { Inventory } from './inventory/inventory';
     AddResptiont,
     Feedback,
     Inventory,
+    CreateInventory,
   ],
   imports: [
     CommonModule,
