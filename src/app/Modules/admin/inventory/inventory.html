@@ -52,12 +52,11 @@
       <div class="date-cell">
         <span class="date-main">{{ item?.expiryDate | date: 'dd MMM yyyy' }}</span>
 
-       @if (isExpiringSoon(item?.expiryDate)) {
-      <span class="expiring-soon">Expiring soon</span>
-    } @else {
-      <span class="date-sub">{{ item?.expiryDate | date: 'hh:mm a' }}</span>
-    }
-
+        @if (isExpiringSoon(item?.expiryDate)) {
+        <span class="expiring-soon">Expiring soon</span>
+        } @else {
+        <span class="date-sub">{{ item?.expiryDate | date: 'hh:mm a' }}</span>
+        }
       </div>
     </ng-template>
 

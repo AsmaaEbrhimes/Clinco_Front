@@ -57,9 +57,9 @@ export class Inventory implements OnInit {
 
   isExpiringSoon(expiryDate?: string): boolean {
     if (!expiryDate) return false;
-    const now = new Date().getTime();
-    const expiry = new Date(expiryDate).getTime();
-    const diffDays = (expiry - now) / (1000 * 60 * 60 * 24);
-    return diffDays > 0 && diffDays <= 30;
+    const now = new Date().getDate();
+    const expiry = new Date(expiryDate).getDate();
+    const diffDays = expiry == now || expiry < now
+    return diffDays
   }
 }
