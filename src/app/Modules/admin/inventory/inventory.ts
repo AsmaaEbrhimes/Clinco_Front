@@ -2,6 +2,7 @@ import { Component, OnInit, signal } from '@angular/core';
 import { Data } from '../../../core/Servies/data';
 import { panel } from '../../../shared/servies/panel.service';
 import { Core } from '../../../core/Servies/core';
+import { CreateInventory } from '../create-inventory/create-inventory';
 
 @Component({
   selector: 'app-inventory',
@@ -59,7 +60,11 @@ export class Inventory implements OnInit {
     if (!expiryDate) return false;
     const now = new Date().getDate();
     const expiry = new Date(expiryDate).getDate();
-    const diffDays = expiry == now || expiry < now
-    return diffDays
+    const diffDays = expiry == now || expiry < now;
+    return diffDays;
+  }
+
+  OpenDilogInventory() {
+    this.Panel.openDialog(CreateInventory, this.getAllInventory);
   }
 }
