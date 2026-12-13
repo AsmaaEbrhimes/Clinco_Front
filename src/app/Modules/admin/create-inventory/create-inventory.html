@@ -1,1 +1,85 @@
-<p>create-inventory works!</p>
+<section class="content_dialog">
+  <div class="header_dilog">
+
+    <div class="title_header">
+      <h3>Add Receptionist</h3>
+      <p>Fill in the details to create a new account.</p>
+    </div>
+
+    <button type="button" class="dialog-close-btn" (click)="ref.close()">
+      <svg-icon [svgStyle]="{ 'width.px': 30, 'height.px': 30 }"
+        src="/Icons/material-symbols--close-rounded.svg"></svg-icon>
+    </button>
+  </div>
+
+
+
+  <!-- Form -->
+  <form [formGroup]="Form()">
+
+    <!-- Name -->
+    <div class="Group">
+      <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+        src="/Icons/vadivam--user-round.svg"></svg-icon>
+      <input type="text" placeholder="Name" />
+      @if (getControlName('name')?.touched && getControlName('name')?.invalid) {
+      <div class="wrapper-error">
+        <small class="error">*This Fild Is Reqiured</small>
+      </div>
+      }
+    </div>
+
+
+    <!-- Quantity -->
+    <div class="Group">
+      <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+        src="/Icons/vadivam--user-round.svg"></svg-icon>
+      <input type="number" placeholder="Quantity" />
+      @if (getControlName('quantity')?.touched && getControlName('quantity')?.invalid) {
+      <div class="wrapper-error">
+        <small class="error">*This Fild Is Reqiured</small>
+      </div>
+      }
+    </div>
+
+
+
+    <div class="flex_group">
+
+      <!-- CreatedAt -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/clarity--date-outline-badged.svg"></svg-icon>
+        <input type="date" placeholder="CreatedAt" />
+        @if (getControlName('createdAt')?.touched && getControlName('createdAt')?.invalid) {
+        <div class="wrapper-error">
+          <small class="error">*This Fild Is Reqiured</small>
+        </div>
+        }
+      </div>
+
+
+
+
+
+      <!-- ExpiryDate -->
+      <div class="Group">
+        <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/clarity--date-outline-badged.svg"></svg-icon>
+        <input type="date" placeholder="ExpiryDate" />
+        @if (getControlName('expiryDate')?.touched && getControlName('expiryDate')?.invalid) {
+        <div class="wrapper-error">
+          <small class="error">*This Fild Is Reqiured</small>
+        </div>
+        }
+      </div>
+    </div>
+
+
+    <div class="button-group">
+      <button type="submit" class="btn_create">Create +</button>
+      <button type="button" class="btn_cancel" (click)="ref.close()">Cancel</button>
+    </div>
+
+  </form>
+</section>
