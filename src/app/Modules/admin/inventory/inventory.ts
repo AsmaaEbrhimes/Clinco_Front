@@ -65,6 +65,6 @@ export class Inventory implements OnInit {
   }
 
   OpenDilogInventory() {
-    this.Panel.openDialog(CreateInventory, this.getAllInventory);
+    this.Panel.openDialog(CreateInventory, () => this.getAllInventory());
   }
 }

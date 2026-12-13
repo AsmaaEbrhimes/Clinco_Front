@@ -15,13 +15,13 @@
 
 
   <!-- Form -->
-  <form [formGroup]="Form()">
+  <form [formGroup]="Form()" (ngSubmit)="onSubmit()">
 
     <!-- Name -->
     <div class="Group">
       <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
         src="/Icons/vadivam--user-round.svg"></svg-icon>
-      <input type="text" placeholder="Name" />
+      <input formControlName="name" type="text" placeholder="Name" />
       @if (getControlName('name')?.touched && getControlName('name')?.invalid) {
       <div class="wrapper-error">
         <small class="error">*This Fild Is Reqiured</small>
@@ -34,7 +34,7 @@
     <div class="Group">
       <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
         src="/Icons/vadivam--user-round.svg"></svg-icon>
-      <input type="number" placeholder="Quantity" />
+      <input formControlName="quantity" type="number" placeholder="Quantity" />
       @if (getControlName('quantity')?.touched && getControlName('quantity')?.invalid) {
       <div class="wrapper-error">
         <small class="error">*This Fild Is Reqiured</small>
@@ -50,7 +50,7 @@
       <div class="Group">
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/clarity--date-outline-badged.svg"></svg-icon>
-        <input type="date" placeholder="CreatedAt" />
+        <input formControlName="createdAt"  type="date" placeholder="CreatedAt" />
         @if (getControlName('createdAt')?.touched && getControlName('createdAt')?.invalid) {
         <div class="wrapper-error">
           <small class="error">*This Fild Is Reqiured</small>
@@ -66,7 +66,7 @@
       <div class="Group">
         <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/clarity--date-outline-badged.svg"></svg-icon>
-        <input type="date" placeholder="ExpiryDate" />
+        <input formControlName="expiryDate" type="date" placeholder="ExpiryDate" />
         @if (getControlName('expiryDate')?.touched && getControlName('expiryDate')?.invalid) {
         <div class="wrapper-error">
           <small class="error">*This Fild Is Reqiured</small>
