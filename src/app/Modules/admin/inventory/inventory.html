@@ -24,10 +24,6 @@
     [templates]="{status:status_templete , quantity:quntity_templete , createdAt:createdAt , expiryDate:expiryDate , actions: actions}">
 
 
-
-
-
-
     <!-- Status -->
     <ng-template #status_templete let-item>
       <span class="status-badge" [class]="item?.status">{{item?.status}}</span>
@@ -67,7 +63,7 @@
 
     <!-- Actions -->
     <ng-template #actions let-item>
-      <button (click)="openDilogEditQuinity()" class="edit-btn"> <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+      <button (click)="openDilogEditQuinity(item)" class="edit-btn"> <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
           src="/Icons/andrsrxn--article-edit.svg"></svg-icon>Edit</button>
     </ng-template>
 
