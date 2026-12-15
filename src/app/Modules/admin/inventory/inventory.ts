@@ -3,6 +3,7 @@ import { Data } from '../../../core/Servies/data';
 import { panel } from '../../../shared/servies/panel.service';
 import { Core } from '../../../core/Servies/core';
 import { CreateInventory } from '../create-inventory/create-inventory';
+import { EditQtyInInventory } from '../edit-qty-in-inventory/edit-qty-in-inventory';
 
 @Component({
   selector: 'app-inventory',
@@ -66,5 +67,9 @@ export class Inventory implements OnInit {
 
   OpenDilogInventory() {
     this.Panel.openDialog(CreateInventory, () => this.getAllInventory());
+  }
+
+  openDilogEditQuinity() {
+    this.Panel.openDialog(EditQtyInInventory, () => this.getAllInventory());
   }
 }

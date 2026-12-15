@@ -16,12 +16,16 @@
 
 
 
-<app-search [ArrayColumns]="['name', 'status' , 'createdAt']"  (DataFilter)="data.set($event)"></app-search>
+<app-search [ArrayColumns]="['name', 'status' , 'createdAt']" (DataFilter)="data.set($event)"></app-search>
 
 
 <div class="tabel_wrapper">
   <app-tabel [data]="data()" [bodytabel]="bodyTabel()" (pageChange)="onPageChanges($event)"
-    [templates]="{status:status_templete , quantity:quntity_templete , createdAt:createdAt , expiryDate:expiryDate}">
+    [templates]="{status:status_templete , quantity:quntity_templete , createdAt:createdAt , expiryDate:expiryDate , actions: actions}">
+
+
+
+
 
 
     <!-- Status -->
@@ -58,6 +62,13 @@
         <span class="date-sub">{{ item?.expiryDate | date: 'hh:mm a' }}</span>
         }
       </div>
+    </ng-template>
+
+
+    <!-- Actions -->
+    <ng-template #actions let-item>
+      <button (click)="openDilogEditQuinity()" class="edit-btn"> <svg-icon class="icon_group" [svgStyle]="{ 'width.px': 15, 'height.px': 15 }"
+          src="/Icons/andrsrxn--article-edit.svg"></svg-icon>Edit</button>
     </ng-template>
 
   </app-tabel>
