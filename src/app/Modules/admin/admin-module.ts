@@ -16,6 +16,7 @@ import { AddResptiont } from './add-resptiont/add-resptiont';
 import { Feedback } from './feedback/feedback';
 import { Inventory } from './inventory/inventory';
 import { CreateInventory } from './create-inventory/create-inventory';
+import { EditQtyInInventory } from './edit-qty-in-inventory/edit-qty-in-inventory';
 
 @NgModule({
   declarations: [
@@ -27,6 +28,7 @@ import { CreateInventory } from './create-inventory/create-inventory';
     Feedback,
     Inventory,
     CreateInventory,
+    EditQtyInInventory,
   ],
   imports: [
     CommonModule,
