@@ -3,20 +3,21 @@
 
   <ng-template #header>
     <tr>
-      <th *ngIf="templates['actions']">Procedures</th>
 
       <th *ngFor="let col of bodytabel" [pSortableColumn]="col.value">
         {{ col.key }}
         <svg-icon [svgStyle]="{ 'width.px': 18, 'height.px': 18 }" src="/Icons/basil--sort-solid.svg"></svg-icon>
       </th>
+
+      <th *ngIf="templates['actions']">Procedures</th>
+
+
     </tr>
   </ng-template>
 
   <ng-template #body let-row>
     <tr>
-      <td *ngIf="templates['actions']">
-        <ng-container *ngTemplateOutlet="templates['actions']; context: { $implicit: row }"></ng-container>
-      </td>
+
 
       <td *ngFor="let col of bodytabel">
         <ng-container *ngIf="col.type === 'template' && templates[col.value]; else normalCell">
@@ -32,6 +33,11 @@
           </ng-template>
         </ng-template>
       </td>
+
+      <td *ngIf="templates['actions']">
+        <ng-container *ngTemplateOutlet="templates['actions']; context: { $implicit: row }"></ng-container>
+      </td>
+
     </tr>
   </ng-template>
 </p-table>
